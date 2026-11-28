@@ -398,3 +398,21 @@ export function detectCosmicEvents(date: Date = new Date()): CosmicEvent[] {
 
   return events;
 }
+
+/** Get all upcoming events within a number of days. */
+export function getUpcomingEvents(days: number = 30): CosmicEvent[] {
+  const events: CosmicEvent[] = [];
+  const now = new Date();
+  for (let i = 0; i <= days; i++) {
+    const checkDate = new Date(now);
+    checkDate.setDate(checkDate.getDate() + i);
+    events.push(...detectCosmicEvents(checkDate));
+  }
+  return events;
+}
+
+/** Get currently active retrogrades. */
+export function getActiveRetrogrades(date: Date = new Date()): RetrogradeWindow[] {
+  const today = date.toISOString().split('T')[0];
+  return RETROGRADE_WINDOWS.filter((r) => today >= r.startDate && today <= r.endDate);
+}

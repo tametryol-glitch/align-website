@@ -42,6 +42,18 @@ export function getPermissionStatus(): NotificationPermission | 'unsupported' {
   return Notification.permission;
 }
 
+/** Lets the server apply quiet hours and alert times in the member's own zone. */
+async function reportTimezone(userId: string): Promise<void> {
+  try {
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!timezone) return;
+    await createClient().from('user_device_timezones').upsert(
+      { user_id: userId, timezone, updated_at: new Date().toISOString() },
+      { onConflict: 'user_id' },
+    );
+  } catch { /* best effort */ }
+}
+
 /**
  * Register the service worker, request notification permission, subscribe to push,
  * and store the subscription in Supabase.
@@ -51,6 +63,7 @@ export async function registerPushSubscription(userId: string): Promise<boolean>
 
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') return false;
+  void reportTimezone(userId);
 
   try {
     const registration = await navigator.serviceWorker.register('/sw.js');
@@ -110,6 +123,7 @@ export async function registerPushSubscription(userId: string): Promise<boolean>
  */
 export async function ensurePushSubscribed(userId: string): Promise<boolean> {
   if (!isPushSupported()) return false;
+  void reportTimezone(userId);
   if (Notification.permission !== 'granted') return false;
 
   const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;

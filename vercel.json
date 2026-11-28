@@ -63,6 +63,7 @@
     {
       "path": "/api/cron/daily-brief",
       "schedule": "*/10 * * * *"
-    }
+    },
+    { "path": "/api/cron/personal-alerts", "schedule": "*/10 * * * *" }
   ]
 }
