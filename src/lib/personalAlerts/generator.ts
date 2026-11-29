@@ -17,6 +17,7 @@
  */
 
 import { getUpcomingEvents, getActiveRetrogrades } from '../cosmicEvents';
+import { transitLongitude } from './positions';
 
 // ═══════════════════════════════════════════════════════════════════
 // Types
@@ -97,41 +98,11 @@ function getDegreeInSign(longitude: number): number {
   return ((longitude % 360) + 360) % 360 % 30;
 }
 
-function getJulianDate(date: Date): number {
-  const y = date.getUTCFullYear();
-  const m = date.getUTCMonth() + 1;
-  const d = date.getUTCDate() + (date.getUTCHours() + date.getUTCMinutes() / 60) / 24;
-  const a = Math.floor((14 - m) / 12);
-  const y2 = y + 4800 - a;
-  const m2 = m + 12 * a - 3;
-  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
-}
-
-// Approximate current planet longitudes using mean orbital elements
-const PLANET_EPOCHS: Record<string, { epoch_lon: number; daily_motion: number; period_years: number }> = {
-  Sun:     { epoch_lon: 280.368, daily_motion: 0.9856, period_years: 1 },
-  Moon:    { epoch_lon: 223.315, daily_motion: 13.1764, period_years: 0.0748 },
-  Mercury: { epoch_lon: 271.888, daily_motion: 1.3833, period_years: 0.2408 },
-  Venus:   { epoch_lon: 271.308, daily_motion: 1.2001, period_years: 0.6152 },
-  Mars:    { epoch_lon: 293.747, daily_motion: 0.5240, period_years: 1.8809 },
-  Jupiter: { epoch_lon: 34.351, daily_motion: 0.0831, period_years: 11.862 },
-  Saturn:  { epoch_lon: 49.558, daily_motion: 0.0335, period_years: 29.457 },
-  Uranus:  { epoch_lon: 313.232, daily_motion: 0.0117, period_years: 84.01 },
-  Neptune: { epoch_lon: 304.880, daily_motion: 0.00597, period_years: 164.8 },
-  Pluto:   { epoch_lon: 238.929, daily_motion: 0.00397, period_years: 247.9 },
+// Average degrees per day, used only to size the timing window.
+const DAILY_MOTION: Record<string, number> = {
+  Venus: 1.2, Mars: 0.524, Jupiter: 0.0831, Saturn: 0.0335,
+  Uranus: 0.0117, Neptune: 0.006, Pluto: 0.004,
 };
-
-// J2000 epoch: Jan 1, 2000, 12:00 UT
-const J2000 = 2451545.0;
-
-function getApproxPlanetLongitude(planet: string, date: Date): number {
-  const data = PLANET_EPOCHS[planet];
-  if (!data) return 0;
-  const jd = getJulianDate(date);
-  const daysSinceEpoch = jd - J2000;
-  const lon = (data.epoch_lon + data.daily_motion * daysSinceEpoch) % 360;
-  return ((lon % 360) + 360) % 360;
-}
 
 function getHouseForLongitude(longitude: number, ascLongitude: number): number {
   // Whole Sign houses: house 1 starts at asc sign's 0°
@@ -341,11 +312,13 @@ export function generateCosmicAlerts(
     scanDate: Date; dayOffset: number; transitLon: number;
   }>();
 
-  for (let dayOffset = 0; dayOffset <= daysAhead; dayOffset++) {
+  // The scan starts yesterday so that a transit already moving away has its
+  // closest day in the past instead of appearing to peak today.
+  for (let dayOffset = -1; dayOffset <= daysAhead; dayOffset++) {
     const scanDate = new Date(now.getTime() + dayOffset * 86400000);
 
     for (const tPlanet of transitPlanets) {
-      const transitLon = getApproxPlanetLongitude(tPlanet, scanDate);
+      const transitLon = transitLongitude(tPlanet, scanDate);
 
       for (const natalP of natalTargets) {
         const natalLon = natalP.longitude;
@@ -387,8 +360,7 @@ export function generateCosmicAlerts(
     const eventType = getTransitEventType(tPlanet, natalP.name, aspect.type, score);
 
     // Calculate timing window based on planet speed
-    const planetData = PLANET_EPOCHS[tPlanet];
-    const dailyMotion = planetData?.daily_motion || 1;
+    const dailyMotion = DAILY_MOTION[tPlanet] || 1;
     // Slower planets get wider windows (orb / daily motion = days to cross orb)
     const windowDays = Math.max(1, Math.min(7, Math.round(aspect.orb / dailyMotion) + 1));
 
@@ -410,7 +382,7 @@ export function generateCosmicAlerts(
       deep_link_target: getDeepLinkTarget(eventType, category),
       delivered: false,
       is_read: false,
-      status: dayOffset === 0 ? 'active' : 'pending',
+      status: dayOffset <= 0 ? 'active' : 'pending',
       metadata: {
         dedupKey,
         transit_planet: tPlanet,
@@ -431,8 +403,8 @@ export function generateCosmicAlerts(
   // --- 2. MOON IN USER'S HOUSES (Full Moon / New Moon) ---
   for (let dayOffset = 0; dayOffset <= daysAhead; dayOffset++) {
     const scanDate = new Date(now.getTime() + dayOffset * 86400000);
-    const sunLon = getApproxPlanetLongitude('Sun', scanDate);
-    const moonLon = getApproxPlanetLongitude('Moon', scanDate);
+    const sunLon = transitLongitude('Sun', scanDate);
+    const moonLon = transitLongitude('Moon', scanDate);
     const elongation = ((moonLon - sunLon) % 360 + 360) % 360;
 
     // Full Moon (within 6°)
@@ -455,7 +427,7 @@ export function generateCosmicAlerts(
         deep_link_target: '/readings/transits',
         delivered: false,
         is_read: false,
-        status: dayOffset === 0 ? 'active' : 'pending',
+        status: dayOffset <= 0 ? 'active' : 'pending',
         metadata: {
           dedupKey: `fullmoon_h${moonHouse}_${scanDate.toISOString().split('T')[0]}`,
           moon_sign: moonSign,
@@ -487,7 +459,7 @@ export function generateCosmicAlerts(
           deep_link_target: '/readings/transits',
           delivered: false,
           is_read: false,
-          status: dayOffset === 0 ? 'active' : 'pending',
+          status: dayOffset <= 0 ? 'active' : 'pending',
           metadata: {
             dedupKey: `newmoon_h${moonHouse}_${scanDate.toISOString().split('T')[0]}`,
             moon_sign: moonSign,
@@ -546,7 +518,7 @@ export function generateCosmicAlerts(
   // --- 4. SATURN RETURN DETECTION ---
   const natalSaturn = natalPlanets.find((p: any) => p.name === 'Saturn');
   if (natalSaturn?.longitude !== undefined) {
-    const transitSaturnNow = getApproxPlanetLongitude('Saturn', now);
+    const transitSaturnNow = transitLongitude('Saturn', now);
     const diff = Math.abs(((transitSaturnNow - natalSaturn.longitude) % 360 + 360) % 360);
     const normalDiff = diff > 180 ? 360 - diff : diff;
 

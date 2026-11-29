@@ -77,10 +77,23 @@ function isCategoryEnabled(category: AlertCategory, prefs: CosmicPrefs): boolean
   }
 }
 
+/**
+ * What an alert is "about", for the cooldown, or null if it never repeats.
+ * A Saturn return comes from two scans and lasts months, so both share one key.
+ */
+export function cooldownFor(alert: CosmicAlert): { key: string; days: number } | null {
+  if (alert.event_type.startsWith('saturn_return')) {
+    return { key: 'saturn_return', days: TRANSIT_COOLDOWN_DAYS.Saturn };
+  }
+  const transit: string | undefined = alert.metadata?.transit_planet;
+  const key: string | undefined = alert.metadata?.dedupKey;
+  return transit && key ? { key, days: TRANSIT_COOLDOWN_DAYS[transit] ?? 7 } : null;
+}
+
 export interface AlertHistory {
   /** alert id -> epoch ms */
   delivered: Record<string, number>;
-  /** transit pair (planet_natal_aspect) -> epoch ms */
+  /** cooldown key (usually planet_natal_aspect) -> epoch ms */
   transitLast: Record<string, number>;
 }
 
@@ -96,13 +109,12 @@ export function pickCosmicAlert(
   for (const alert of alerts) {
     if ((alert.peak_time || '').slice(0, 10) !== today) continue;
     if (history.delivered[alert.id]) continue;
-    const transit: string | undefined = alert.metadata?.transit_planet;
-    const key: string | undefined = alert.metadata?.dedupKey;
-    if (transit && key && history.transitLast[key]
-        && now.getTime() - history.transitLast[key] < (TRANSIT_COOLDOWN_DAYS[transit] ?? 7) * 86400000) {
+    const cooldown = cooldownFor(alert);
+    if (cooldown && history.transitLast[cooldown.key]
+        && now.getTime() - history.transitLast[cooldown.key] < cooldown.days * 86400000) {
       continue;
     }
-    const isMajorTransit = !!transit && prefs.major_transit_alerts && alert.importance_score >= 7;
+    const isMajorTransit = !!alert.metadata?.transit_planet && prefs.major_transit_alerts && alert.importance_score >= 7;
     if (!isMajorTransit && !isCategoryEnabled(alert.category, prefs)) continue;
     if (!prefs.moon_alerts && ['full_moon_house', 'new_moon_house'].includes(alert.event_type)) continue;
     return alert;

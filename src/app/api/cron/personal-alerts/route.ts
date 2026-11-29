@@ -23,7 +23,7 @@ import { generateCosmicAlerts } from '@/lib/personalAlerts/generator';
 import { hydrateAllAlertCopy } from '@/lib/personalAlerts/copy';
 import { findFriendTransits, type Friend } from '@/lib/personalAlerts/friendTransits';
 import {
-  DEFAULT_COSMIC_PREFS, localTime, pickCosmicAlert, prune, slotForHour, zoneFromLongitude,
+  DEFAULT_COSMIC_PREFS, cooldownFor, localTime, pickCosmicAlert, prune, slotForHour, zoneFromLongitude,
   type CosmicPrefs, type Slot,
 } from '@/lib/personalAlerts/rules';
 
@@ -108,9 +108,9 @@ async function fetchNatal(profile: any): Promise<any[]> {
 /** Events active at any time during today (the exact-moon window is only hours long). */
 function eventsToday(now: Date): CosmicEvent[] {
   const day = now.toISOString().slice(0, 10);
-  const events = new Map<string, CosmicEvent>();
+  const events = new Map<string, CosmicEvent>();  // by title
   for (const hour of ['00', '06', '12', '18']) {
-    for (const event of detectCosmicEvents(new Date(`${day}T${hour}:00:00Z`))) events.set(event.id, event);
+    for (const event of detectCosmicEvents(new Date(`${day}T${hour}:00:00Z`))) events.set(event.title, event);
   }
   return Array.from(events.values());
 }
@@ -210,7 +210,7 @@ export async function GET(request: NextRequest) {
           const alerts = hydrateAllAlertCopy(generateCosmicAlerts(natal, id, 3, prefs.frequency), prefs.tone);
           const alert = pickCosmicAlert(alerts, prefs, history, now);
           if (alert) {
-            const transitKey = alert.metadata?.transit_planet ? alert.metadata.dedupKey : null;
+            const transitKey = cooldownFor(alert)?.key;
             update.delivered = prune({ ...history.delivered, [alert.id]: now.getTime() }, 90, now);
             if (transitKey) update.transit_last = prune({ ...history.transitLast, [transitKey]: now.getTime() }, 60, now);
             notification = {
@@ -239,9 +239,12 @@ export async function GET(request: NextRequest) {
 
       if (allowed && slot === 'event') {
         const seen: Record<string, number> = state.event_sent ?? {};
-        const fresh = events.filter((e) => !seen[e.id]);
+        // By title: the exact-moon window can straddle midnight and give one
+        // moon two dated ids.
+        const fresh = events.filter((e) => !seen[e.title]);
         if (fresh.length) {
-          update.event_sent = prune({ ...seen, ...Object.fromEntries(fresh.map((e) => [e.id, now.getTime()])) }, 30, now);
+          const sentNow = Object.fromEntries(fresh.map((e) => [e.title, now.getTime()]));
+          update.event_sent = prune({ ...seen, ...sentNow }, 30, now);
           notification = {
             type: 'system',
             title: fresh.length === 1 ? fresh[0].title : `${fresh.length} new cosmic events today`,
