@@ -15,7 +15,7 @@
 //
 // Guarantees worth knowing:
 //   - Opt-in only (daily_brief_prefs.enabled).
-//   - Once per local day: last_sent_on is advanced right after the insert.
+//   - Once per local day: last_sent_on is claimed in the database before the insert.
 //   - A short catch-up window (the chosen hour + 2) so one missed run does
 //     not lose the day, but a member never gets it in the evening.
 //   - A failed member is logged and skipped; it never blocks the rest.
@@ -39,7 +39,11 @@ function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_KEY');
-  return createClient(url, key, { auth: { persistSession: false } });
+  return createClient(url, key, {
+    auth: { persistSession: false },
+    // Next.js can cache database reads; a stale "already sent" record repeats sends.
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+  });
 }
 
 /** Local date (YYYY-MM-DD) and hour (0-23) in an IANA zone; null if invalid. */
@@ -152,6 +156,17 @@ export async function GET(request: NextRequest) {
       try {
         const story = await buildStory(profile, item.user_id, item.tz, item.localDate);
 
+        // Claim today before sending. The database decides, so a stale read or an
+        // overlapping run cannot send the same day twice.
+        const { data: claimed, error: claimError } = await supabase
+          .from('daily_brief_prefs')
+          .update({ last_sent_on: item.localDate, updated_at: now.toISOString() })
+          .eq('user_id', item.user_id)
+          .or(`last_sent_on.is.null,last_sent_on.neq.${item.localDate}`)
+          .select('user_id');
+        if (claimError) throw claimError;
+        if (!claimed?.length) return;
+
         const { error: insertError } = await supabase.from('notifications').insert({
           user_id: item.user_id,
           type: 'transit_alert',
@@ -161,11 +176,6 @@ export async function GET(request: NextRequest) {
         });
         if (insertError) throw insertError;
 
-        // Advance right after the insert so a retry the same day finds nobody.
-        await supabase
-          .from('daily_brief_prefs')
-          .update({ last_sent_on: item.localDate, updated_at: now.toISOString() })
-          .eq('user_id', item.user_id);
         sent++;
       } catch (err: any) {
         // Logged rather than swallowed: this channel has died silently before.

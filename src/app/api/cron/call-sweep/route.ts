@@ -36,7 +36,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Missing SUPABASE_URL or SUPABASE_SERVICE_KEY' }, { status: 500 });
   }
 
-  const admin = createClient(url, key, { auth: { persistSession: false } });
+  const admin = createClient(url, key, {
+    auth: { persistSession: false },
+    // Next.js can cache database reads; a stale "already sent" record repeats sends.
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+  });
   const { data, error } = await admin.rpc('call_sweep_stale', { p_grace_seconds: 120 });
 
   if (error) {
