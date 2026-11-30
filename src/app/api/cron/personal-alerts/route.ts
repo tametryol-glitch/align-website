@@ -42,7 +42,12 @@ function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !key) throw new Error('Missing SUPABASE_URL or SUPABASE_SERVICE_KEY');
-  return createClient(url, key, { auth: { persistSession: false } });
+  // Never let Next.js cache database reads: a stale "already sent" record makes
+  // the same alert go out again on every run.
+  return createClient(url, key, {
+    auth: { persistSession: false },
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+  });
 }
 
 async function readAll(db: SupabaseClient, table: string, columns: string, filter?: (q: any) => any): Promise<any[]> {
@@ -125,7 +130,7 @@ export async function GET(request: NextRequest) {
   }
 
   const now = new Date();
-  const counts = { reachable: 0, due: 0, deferred: 0, cosmic: 0, event: 0, friend: 0, nothingToSend: 0, newCharts: 0, failed: 0 };
+  const counts = { reachable: 0, due: 0, deferred: 0, cosmic: 0, event: 0, friend: 0, nothingToSend: 0, newCharts: 0, alreadySent: 0, failed: 0 };
   const failures: string[] = [];
 
   try {
@@ -271,10 +276,20 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      // State first: if the insert then fails the member misses one alert,
-      // which is better than receiving it again on every run.
-      const { error: stateError } = await db.from('personal_alert_state').upsert(update, { onConflict: 'user_id' });
-      if (stateError) throw new Error(`state: ${stateError.message}`);
+      // Claim today's slot before sending. The database itself decides: the row
+      // only updates if this slot has not been taken today, so a stale read or an
+      // overlapping run can never send twice. Claiming first also means a failed
+      // insert costs one missed alert instead of a repeat on every run.
+      const { error: rowError } = await db.from('personal_alert_state')
+        .upsert({ user_id: id }, { onConflict: 'user_id', ignoreDuplicates: true });
+      if (rowError) throw new Error(`state row: ${rowError.message}`);
+      const { data: claimed, error: claimError } = await db.from('personal_alert_state')
+        .update(update)
+        .eq('user_id', id)
+        .or(`${sentOn[slot]}.is.null,${sentOn[slot]}.neq.${date}`)
+        .select('user_id');
+      if (claimError) throw new Error(`claim: ${claimError.message}`);
+      if (!claimed?.length) { counts.alreadySent++; return; }
 
       if (notification) {
         const { error } = await db.from('notifications').insert({ user_id: id, ...notification });
