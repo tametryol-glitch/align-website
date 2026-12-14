@@ -9,6 +9,7 @@ import { Sparkles, MapPin, Clock, User, ChevronRight, ChevronLeft, HelpCircle, F
 import { CitySearch } from '@/components/ui/CitySearch';
 import { BirthDateSelect, isValidBirthDate } from '@/components/ui/BirthDateSelect';
 import { indexMyPlacements } from '@/lib/cosmicIndexService';
+import { getPendingBirth, clearPendingBirth } from '@/lib/pendingBirth';
 import { saveRelationshipProfile } from '@/lib/relationshipProfileService';
 import { api, buildBirthData } from '@/lib/api';
 import { useTranslation } from 'react-i18next';
@@ -105,6 +106,43 @@ export default function OnboardingPage() {
       setTimezone(profile.timezone || '');
     }
   }, [profile]);
+
+  // Details given on /auth/start, before the account existed: save them as soon
+  // as the profile loads, then carry on at the birth-time question.
+  const pendingSaved = useRef(false);
+  useEffect(() => {
+    if (!user || !profile || pendingSaved.current) return;
+    const pending = getPendingBirth();
+    if (!pending) return;
+    pendingSaved.current = true;
+    if (profile.birth_date) {
+      clearPendingBirth();
+      return;
+    }
+    (async () => {
+      const { data, error } = await createClient()
+        .from('profiles')
+        .update(pending)
+        .eq('id', user.id)
+        .select()
+        .single();
+      if (error || !data) {
+        // Leave the details filled in; the normal steps will save them.
+        setBirthDate(pending.birth_date);
+        setBirthLocation(pending.birth_location);
+        setLatitude(pending.latitude);
+        setLongitude(pending.longitude);
+        setTimezone(pending.timezone);
+        return;
+      }
+      clearPendingBirth();
+      setProfile(data);
+      indexMyPlacements().catch(() => {});
+      nameSkipped.current = true;
+      setStep(2);
+      setAskTime(true);
+    })();
+  }, [user, profile, setProfile]);
 
   // Signup already collected a name, so do not ask for it a second time. Only
   // once: going Back from the birth date lets them edit it.

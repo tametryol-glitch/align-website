@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, Suspense } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,6 +10,7 @@ import { Sparkles, Gift, CheckCircle, Check, Zap } from 'lucide-react';
 import { verifyAffiliateCode, trackAffiliateClick, setAffiliateCookie, setAffiliateName } from '@/lib/affiliateService';
 import { PLANS } from '@/lib/plans';
 import { TurnstileWidget, TURNSTILE_SITE_KEY } from '@/components/auth/TurnstileWidget';
+import { getPendingBirth } from '@/lib/pendingBirth';
 
 const FREE_PERKS = [
   'Natal chart overview (Sun, Moon, Rising)',
@@ -111,6 +112,13 @@ function SignupPageInner() {
     setAffiliateVerified(true);
     setAffiliateVerifying(false);
   }
+
+  // No account without birth details: collect them first, keeping the query.
+  useEffect(() => {
+    if (getPendingBirth()) return;
+    const query = searchParams.toString();
+    router.replace(query ? `/auth/start?${query}` : '/auth/start');
+  }, [router, searchParams]);
 
   async function handleGoogleSignup() {
     const supabase = createClient();

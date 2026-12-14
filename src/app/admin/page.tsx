@@ -52,7 +52,7 @@ interface UserRow {
 type UserCohort = 'all' | 'noBirthDate' | 'noBirthTime' | 'missingLocation';
 
 const COHORT_FILTERS: Record<UserCohort, (u: UserRow) => boolean> = {
-  all: () => true,
+  all: (u) => !!u.birth_date,
   noBirthDate: (u) => !u.birth_date,
   noBirthTime: (u) => !!u.birth_date && !u.birth_time,
   // Entered a birth date but the location was never geocoded.
@@ -423,7 +423,8 @@ function UsersPanel() {
     const supabase = createClient();
     // Get real counts from the database (not limited by pagination)
     const [totalRes, noBirthDateRes, noBirthTimeRes, incompleteRes] = await Promise.all([
-      supabase.from('profiles').select('id', { count: 'exact', head: true }),
+      // Members = people with a birth date; unfinished sign-ins are not counted.
+      supabase.from('profiles').select('id', { count: 'exact', head: true }).not('birth_date', 'is', null),
       supabase.from('profiles').select('id', { count: 'exact', head: true }).is('birth_date', null),
       supabase.from('profiles').select('id', { count: 'exact', head: true }).not('birth_date', 'is', null).is('birth_time', null),
       // "Missing location" = entered a birth date but never geocoded (lat/lon/tz null).
