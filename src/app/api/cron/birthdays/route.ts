@@ -33,6 +33,9 @@ const ALIGN_DAILY = OFFICIAL_ACCOUNTS.find((a) => a.handle === 'align_daily')!;
  */
 const MAX_PER_RUN = 1;
 
+/** Birthday greetings are on a break (29-12-2026). Set to false to resume. */
+const PAUSED: boolean = true;
+
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -82,6 +85,7 @@ export async function GET(request: NextRequest) {
   if (request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (PAUSED) return NextResponse.json({ ok: true, paused: true, posted: 0 });
 
   try {
     const admin = getAdminClient();
