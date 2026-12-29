@@ -23,7 +23,7 @@ export function Sidebar() {
   return (
     <aside className="hidden lg:flex fixed left-0 top-0 h-screen w-64 bg-bg-secondary border-r border-border-primary flex-col z-40">
       <div className="p-6">
-        <Link href="/dashboard" className="flex items-center gap-3">
+        <Link href="/feed" className="flex items-center gap-3">
           <Image src="/logo.png" alt="Align logo" width={40} height={40} className="w-10 h-10 rounded-xl" />
           <span className="text-xl font-display font-bold text-text-primary">Align</span>
         </Link>
@@ -62,7 +62,9 @@ export function Sidebar() {
                       'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all',
                       active
                         ? 'bg-accent-muted text-accent-primary'
-                        : 'text-text-tertiary hover:text-text-primary hover:bg-bg-tertiary'
+                        : 'text-text-tertiary hover:text-text-primary hover:bg-bg-tertiary',
+                      // The feed is the home of the app, so it stands out from the list.
+                      href === '/feed' && 'border border-accent-primary/40 text-base font-semibold text-text-primary'
                     )}
                   >
                     <Icon className="w-5 h-5" />

@@ -6,7 +6,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   Home, Star, BookOpen, MessageCircle, CreditCard, Sparkles, Globe, Compass,
   Search, Users, Bell, Mail, Zap, Video, Heart, MessagesSquare, Bookmark,
-  BarChart3, Palette, Orbit, DollarSign, Eye,
+  BarChart3, Palette, Orbit, DollarSign, Eye, Newspaper,
 } from 'lucide-react';
 
 export interface NavItem {
@@ -30,6 +30,7 @@ export const NAV_SECTIONS: NavSection[] = [
     labelKey: 'components.sidebar.sectionToday',
     defaultLabel: 'Today',
     items: [
+      { href: '/feed', labelKey: 'components.sidebar.cosmicFeed', icon: Newspaper, coachmark: 'nav-feed' },
       { href: '/dashboard', labelKey: 'components.sidebar.home', icon: Home },
       { href: '/cosmic-alerts', labelKey: 'components.sidebar.cosmicWeather', icon: Zap },
       { href: '/world-echo', labelKey: 'components.sidebar.worldEcho', icon: Compass },
@@ -52,7 +53,6 @@ export const NAV_SECTIONS: NavSection[] = [
     labelKey: 'components.sidebar.sectionSocial',
     defaultLabel: 'Community',
     items: [
-      { href: '/feed', labelKey: 'components.sidebar.cosmicFeed', icon: Globe, coachmark: 'nav-feed' },
       { href: '/messages', labelKey: 'components.sidebar.messages', icon: Mail },
       { href: '/friends', labelKey: 'components.sidebar.friends', icon: Users },
       { href: '/communities', labelKey: 'components.sidebar.communities', icon: MessagesSquare },
