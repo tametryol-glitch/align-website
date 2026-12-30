@@ -8,6 +8,7 @@ import { api, buildBirthData } from '@/lib/api';
 import { formatDate, getZodiacGlyph, getPlanetGlyph } from '@/lib/utils';
 import { createClient } from '@/lib/supabase';
 import { getFeed, FeedPost } from '@/lib/feedService';
+import { getTotalUnreadCount } from '@/lib/messagingService';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import Link from 'next/link';
 import { Bell, ChevronRight, Globe } from 'lucide-react';
@@ -245,12 +246,7 @@ export default function DashboardPage() {
       setUnreadNotifs(notifCount || 0);
 
       // Unread messages
-      const { count: msgCount } = await supabase
-        .from('messages')
-        .select('id', { count: 'exact', head: true })
-        .neq('sender_id', user.id)
-        .eq('is_read', false);
-      setUnreadMessages(msgCount || 0);
+      setUnreadMessages(await getTotalUnreadCount());
     } catch {
       // Silent
     }

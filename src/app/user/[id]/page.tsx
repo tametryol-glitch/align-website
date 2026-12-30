@@ -161,7 +161,7 @@ export default function UserProfilePage() {
         viewer_id: user.id,
         viewed_at: new Date().toISOString(),
         view_date: new Date().toISOString().split('T')[0],
-      }, { onConflict: 'profile_id,viewer_id,view_date' }).then(() => {});
+      }, { onConflict: 'profile_id,viewer_id,view_date', ignoreDuplicates: true }).then(() => {});
     }
 
     // Stage 2: Stats + follow + mutual friends + posts (non-blocking)

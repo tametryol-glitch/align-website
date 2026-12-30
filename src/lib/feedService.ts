@@ -883,17 +883,17 @@ export async function toggleBookmark(postId: string, userId: string): Promise<bo
   const supabase = createClient();
 
   const { data: existing } = await supabase
-    .from('bookmarks')
+    .from('post_bookmarks')
     .select('id')
     .eq('post_id', postId)
     .eq('user_id', userId)
     .maybeSingle();
 
   if (existing) {
-    await supabase.from('bookmarks').delete().eq('id', existing.id);
+    await supabase.from('post_bookmarks').delete().eq('id', existing.id);
     return false; // unbookmarked
   } else {
-    await supabase.from('bookmarks').insert({ post_id: postId, user_id: userId });
+    await supabase.from('post_bookmarks').insert({ post_id: postId, user_id: userId });
     return true; // bookmarked
   }
 }
@@ -901,7 +901,7 @@ export async function toggleBookmark(postId: string, userId: string): Promise<bo
 export async function getUserBookmarks(userId: string): Promise<Set<string>> {
   const supabase = createClient();
   const { data } = await supabase
-    .from('bookmarks')
+    .from('post_bookmarks')
     .select('post_id')
     .eq('user_id', userId);
   return new Set((data || []).map(b => b.post_id));

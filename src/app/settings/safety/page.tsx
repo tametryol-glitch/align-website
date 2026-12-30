@@ -111,11 +111,24 @@ export default function SafetyPage() {
     }
 
     // Load blocked users
-    const { data: blocked } = await supabase
-      .from('blocked_users')
-      .select('user_id, display_name, blocked_at')
+    const { data: blockRows } = await supabase
+      .from('blocks')
+      .select('blocked_id, created_at')
       .eq('blocker_id', user.id);
-    if (blocked) setBlockedUsers(blocked);
+    const names: Record<string, string> = {};
+    if (blockRows?.length) {
+      const { data: profs } = await supabase
+        .from('profiles')
+        .select('id, display_name')
+        .in('id', blockRows.map(b => b.blocked_id));
+      profs?.forEach(p => { names[p.id] = p.display_name; });
+    }
+    const blocked = (blockRows || []).map(b => ({
+      user_id: b.blocked_id,
+      display_name: names[b.blocked_id] || 'Align member',
+      blocked_at: b.created_at,
+    }));
+    setBlockedUsers(blocked);
 
     // Load reports
     const { data: reportData } = await supabase
@@ -163,10 +176,10 @@ export default function SafetyPage() {
     if (!user?.id) return;
     const supabase = createClient();
     await supabase
-      .from('blocked_users')
+      .from('blocks')
       .delete()
       .eq('blocker_id', user.id)
-      .eq('user_id', userId);
+      .eq('blocked_id', userId);
     setBlockedUsers(prev => prev.filter(u => u.user_id !== userId));
   }
 

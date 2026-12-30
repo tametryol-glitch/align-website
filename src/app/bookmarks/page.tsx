@@ -43,7 +43,7 @@ export default function BookmarksPage() {
   async function loadBookmarks() {
     const supabase = createClient();
     const { data } = await supabase
-      .from('bookmarks')
+      .from('post_bookmarks')
       .select('id, post_id, created_at')
       .eq('user_id', user!.id)
       .order('created_at', { ascending: false });
@@ -75,7 +75,7 @@ export default function BookmarksPage() {
 
   async function removeBookmark(bookmarkId: string) {
     const supabase = createClient();
-    await supabase.from('bookmarks').delete().eq('id', bookmarkId);
+    await supabase.from('post_bookmarks').delete().eq('id', bookmarkId);
     setBookmarks(prev => prev.filter(b => b.id !== bookmarkId));
   }
 

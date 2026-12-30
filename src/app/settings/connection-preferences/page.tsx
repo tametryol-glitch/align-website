@@ -48,13 +48,13 @@ export default function ConnectionPreferencesPage() {
     async function loadPreferences() {
       const supabase = createClient()
       const { data } = await supabase
-        .from('relationship_profiles')
-        .select('connection_type, energetic_pace, spiritual_openness')
-        .eq('user_id', user!.id)
+        .from('profiles')
+        .select('connection_type_wanted, energetic_pace, spiritual_openness')
+        .eq('id', user!.id)
         .single()
 
       if (data) {
-        setConnectionType(data.connection_type || '')
+        setConnectionType(data.connection_type_wanted || '')
         setEnergeticPace(data.energetic_pace || '')
         setSpiritualOpenness(data.spiritual_openness || '')
       }
@@ -71,16 +71,13 @@ export default function ConnectionPreferencesPage() {
 
     const supabase = createClient()
     const { error } = await supabase
-      .from('relationship_profiles')
-      .upsert(
-        {
-          user_id: user.id,
-          connection_type: connectionType,
-          energetic_pace: energeticPace,
-          spiritual_openness: spiritualOpenness,
-        },
-        { onConflict: 'user_id' }
-      )
+      .from('profiles')
+      .update({
+        connection_type_wanted: connectionType || null,
+        energetic_pace: energeticPace || null,
+        spiritual_openness: spiritualOpenness || null,
+      })
+      .eq('id', user.id)
 
     setSaving(false)
 

@@ -38,11 +38,11 @@ const VISIBILITY_OPTIONS: { value: VisibilityValue; label: string; description: 
 const DEFAULT_SETTINGS: PrivacySettings = {
   sexual_orientation: 'match_only',
   interested_in_genders: 'match_only',
-  relationship_primary_intent: 'match_only',
-  relationship_style: 'match_only',
-  connection_type_wanted: 'match_only',
-  energetic_pace: 'match_only',
-  spiritual_openness: 'match_only',
+  relationship_primary_intent: 'show_on_profile',
+  relationship_style: 'show_on_profile',
+  connection_type_wanted: 'show_on_profile',
+  energetic_pace: 'show_on_profile',
+  spiritual_openness: 'show_on_profile',
 }
 
 export default function IdentityPrivacyPage() {
@@ -59,13 +59,13 @@ export default function IdentityPrivacyPage() {
 
       const supabase = createClient()
       const { data, error } = await supabase
-        .from('relationship_profiles')
-        .select('identity_privacy')
-        .eq('user_id', user.id)
+        .from('profiles')
+        .select('identity_privacy_settings')
+        .eq('id', user.id)
         .single()
 
-      if (!error && data?.identity_privacy) {
-        setSettings({ ...DEFAULT_SETTINGS, ...data.identity_privacy })
+      if (!error && data?.identity_privacy_settings) {
+        setSettings({ ...DEFAULT_SETTINGS, ...data.identity_privacy_settings })
       }
 
       setLoading(false)
@@ -87,11 +87,9 @@ export default function IdentityPrivacyPage() {
 
     const supabase = createClient()
     const { error } = await supabase
-      .from('relationship_profiles')
-      .upsert(
-        { user_id: user.id, identity_privacy: settings },
-        { onConflict: 'user_id' }
-      )
+      .from('profiles')
+      .update({ identity_privacy_settings: settings })
+      .eq('id', user.id)
 
     if (!error) {
       setSuccess(true)

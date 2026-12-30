@@ -28,9 +28,9 @@ export default function DatingIdentityPage() {
     async function load() {
       const supabase = createClient();
       const { data } = await supabase
-        .from('relationship_profiles')
+        .from('profiles')
         .select('gender_identity, gender_custom_text, sexual_orientation, orientation_custom_text, interested_in_genders')
-        .eq('user_id', user!.id)
+        .eq('id', user!.id)
         .single();
 
       if (data) {
@@ -61,17 +61,18 @@ export default function DatingIdentityPage() {
     if (!user) return;
     setSaving(true);
     const supabase = createClient();
-    await supabase
-      .from('relationship_profiles')
-      .upsert({
-        user_id: user.id,
+    const { error } = await supabase
+      .from('profiles')
+      .update({
         gender_identity: gender,
         gender_custom_text: gender === 'Prefer to self-describe' ? genderCustom : null,
         sexual_orientation: orientation,
         orientation_custom_text: orientation.includes('Prefer to self-describe') ? orientationCustom : null,
         interested_in_genders: interestedIn,
-      }, { onConflict: 'user_id' });
+      })
+      .eq('id', user.id);
     setSaving(false);
+    if (error) return;
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }

@@ -7,13 +7,21 @@ import { createClient } from '@/lib/supabase';
 import Link from 'next/link';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 
+// Must match PRIMARY_INTENT_OPTIONS in the app (relationshipProfileService.ts).
 const INTENT_OPTIONS = [
   'Long-term relationship',
+  'Life partner / marriage-minded',
+  'Serious but open to pace',
+  'Dating with intention',
+  'Open to seeing where it goes',
   'Short-term dating',
-  'Casual',
-  'Friendship first',
-  'Not sure yet',
-  'Marriage-minded',
+  'Casual connection',
+  'Friends first',
+  'Spiritual connection',
+  'Ethical non-monogamy',
+  'Open relationship',
+  'Polyamorous',
+  'Still figuring it out',
 ];
 
 export default function RelationshipIntentPage() {
@@ -30,17 +38,14 @@ export default function RelationshipIntentPage() {
     if (!user) return;
     async function load() {
       const supabase = createClient();
-      const { data } = await supabase
-        .from('relationship_profiles')
-        .select('relationship_intent, preferred_age_min, preferred_age_max')
-        .eq('user_id', user!.id)
-        .single();
+      const [{ data: profile }, { data: prefs }] = await Promise.all([
+        supabase.from('profiles').select('relationship_primary_intent').eq('id', user!.id).maybeSingle(),
+        supabase.from('compatibility_preferences').select('age_min, age_max').eq('user_id', user!.id).maybeSingle(),
+      ]);
 
-      if (data) {
-        setIntent(data.relationship_intent || null);
-        if (data.preferred_age_min) setAgeMin(data.preferred_age_min);
-        if (data.preferred_age_max) setAgeMax(data.preferred_age_max);
-      }
+      if (profile) setIntent(profile.relationship_primary_intent || null);
+      if (prefs?.age_min) setAgeMin(prefs.age_min);
+      if (prefs?.age_max) setAgeMax(prefs.age_max);
       setLoading(false);
     }
     load();
@@ -50,15 +55,13 @@ export default function RelationshipIntentPage() {
     if (!user) return;
     setSaving(true);
     const supabase = createClient();
-    await supabase
-      .from('relationship_profiles')
-      .upsert({
-        user_id: user.id,
-        relationship_intent: intent,
-        preferred_age_min: ageMin,
-        preferred_age_max: ageMax,
-      }, { onConflict: 'user_id' });
+    const [{ error: intentError }, { error: ageError }] = await Promise.all([
+      supabase.from('profiles').update({ relationship_primary_intent: intent }).eq('id', user.id),
+      supabase.from('compatibility_preferences')
+        .upsert({ user_id: user.id, age_min: ageMin, age_max: ageMax }, { onConflict: 'user_id' }),
+    ]);
     setSaving(false);
+    if (intentError || ageError) return;
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
