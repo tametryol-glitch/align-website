@@ -23,6 +23,9 @@ import { generateCosmicAlerts } from '@/lib/personalAlerts/generator';
 import { hydrateAllAlertCopy } from '@/lib/personalAlerts/copy';
 import { findFriendTransits, type Friend } from '@/lib/personalAlerts/friendTransits';
 import {
+  frenchAlertTitle, frenchEventCountTitle, frenchEventTitle, frenchFriendTitle, isFrench,
+} from '@/lib/personalAlerts/titlesFr';
+import {
   DEFAULT_COSMIC_PREFS, cooldownFor, localTime, pickCosmicAlert, prune, slotForHour, zoneFromLongitude,
   type CosmicPrefs, type Slot,
 } from '@/lib/personalAlerts/rules';
@@ -153,6 +156,7 @@ export async function GET(request: NextRequest) {
     const cosmicRows = byKey(await readByIds(db, 'user_cosmic_notification_preferences', 'user_id, preferences', 'user_id', reachable), 'user_id');
     const briefRows = byKey(await readByIds(db, 'daily_brief_prefs', 'user_id, timezone', 'user_id', reachable), 'user_id');
     const states = byKey(await readByIds(db, 'personal_alert_state', '*', 'user_id', reachable), 'user_id');
+    const settings = byKey(await readByIds(db, 'user_settings', 'user_id, language', 'user_id', reachable), 'user_id');
 
     const events = eventsToday(now);
     const sentOn: Record<Slot, string> = { cosmic: 'cosmic_on', event: 'event_on', friend: 'friend_on' };
@@ -196,6 +200,7 @@ export async function GET(request: NextRequest) {
 
       const { data: np } = await db.from('notification_preferences').select('cosmic_alerts').eq('user_id', id).maybeSingle();
       const allowed = prefs.enabled && np?.cosmic_alerts !== false;
+      const french = isFrench(settings.get(id)?.language);
 
       if (allowed && slot === 'cosmic') {
         if (!profile.birth_date || profile.latitude == null || profile.longitude == null) {
@@ -220,7 +225,7 @@ export async function GET(request: NextRequest) {
             if (transitKey) update.transit_last = prune({ ...history.transitLast, [transitKey]: now.getTime() }, 60, now);
             notification = {
               type: 'system',
-              title: alert.title,
+              title: french ? frenchAlertTitle(alert) : alert.title,
               body: alert.short_body,
               // long_body etc. let the detail screen show exactly this alert.
               data: {
@@ -252,8 +257,12 @@ export async function GET(request: NextRequest) {
           update.event_sent = prune({ ...seen, ...sentNow }, 30, now);
           notification = {
             type: 'system',
-            title: fresh.length === 1 ? fresh[0].title : `${fresh.length} new cosmic events today`,
-            body: fresh.length === 1 ? `${fresh[0].description.slice(0, 200)}...` : fresh.map((e) => e.title).join(' · '),
+            title: fresh.length === 1
+              ? (french ? frenchEventTitle(fresh[0]) : fresh[0].title)
+              : (french ? frenchEventCountTitle(fresh.length) : `${fresh.length} new cosmic events today`),
+            body: fresh.length === 1
+              ? `${fresh[0].description.slice(0, 200)}...`
+              : fresh.map((e) => (french ? frenchEventTitle(e) : e.title)).join(' · '),
             data: { kind: 'cosmic_event', event_ids: fresh.map((e) => e.id), deep_link: '/social/feed' },
           };
         }
@@ -272,7 +281,8 @@ export async function GET(request: NextRequest) {
           // Rotate through friends instead of always starting with the first.
           const pick = candidates[Math.floor(Math.random() * candidates.length)];
           update.friend_sent = { ...sent, [pick.key]: now.getTime() };
-          notification = { type: 'transit_alert', title: pick.title, body: pick.body, data: pick.data };
+          const title = french ? frenchFriendTitle(pick.data.planet, pick.data.friend_name) : pick.title;
+          notification = { type: 'transit_alert', title, body: pick.body, data: pick.data };
         }
       }
 

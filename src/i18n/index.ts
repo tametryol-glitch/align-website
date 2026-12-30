@@ -53,7 +53,31 @@ export function changeLanguage(lang: string): void {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {}
+    void saveLanguage(lang);
   }
+}
+
+/** Records the member's language so the server can write alerts in it. */
+async function saveLanguage(lang: string): Promise<void> {
+  try {
+    const { createClient } = await import('@/lib/supabase');
+    const supabase = createClient();
+    const { data } = await supabase.auth.getSession();
+    const userId = data.session?.user?.id;
+    if (!userId) return;
+    await supabase
+      .from('user_settings')
+      .upsert({ user_id: userId, language: lang, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  } catch {}
+}
+
+/** For members who picked a language before it was recorded. No saved pick, no write. */
+export function recordSavedLanguage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) void saveLanguage(saved);
+  } catch {}
 }
 
 export default i18n;
