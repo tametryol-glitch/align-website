@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Edellinen kuva",
       "next": "Seuraava kuva"
-    }
+    },
+    "loadFailed": "Syötettä ei voitu ladata. Tarkista yhteytesi ja yritä uudelleen."
   },
   "friends": {
     "title": "Ystavat ja yhteydet",
@@ -1573,7 +1574,6 @@
     "perMonth": "/kuukausi",
     "restore": "Palauta ostokset",
     "cancel": "Peru milloin tahansa. Ei sopimuksia.",
-    "socialProof": "73 % jasenista valitsee taman tilauksen.",
     "title": "Valitse polkusi",
     "subtitle": "Peruuta milloin tahansa. 14 paivan ilmaisjakso kaikilla paketeilla.",
     "priceFree": "Ilmainen",

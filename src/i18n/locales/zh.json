@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "上一张",
       "next": "下一张"
-    }
+    },
+    "loadFailed": "动态加载失败。请检查网络连接后重试。"
   },
   "friends": {
     "title": "好友与连接",
@@ -1573,7 +1574,6 @@
     "perMonth": "/月",
     "restore": "恢复购买",
     "cancel": "随时取消。无合约。",
-    "socialProof": "73% 会员选择的方案。",
     "free": {
       "name": "免费",
       "price": "$0",

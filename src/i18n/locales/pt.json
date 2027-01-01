@@ -726,7 +726,6 @@
     "perMonth": "/mês",
     "restore": "Restaurar compras",
     "cancel": "Cancele a qualquer momento. Sem contratos.",
-    "socialProof": "O plano escolhido por 73% dos membros.",
     "free": {
       "name": "Grátis",
       "price": "$0",
@@ -1296,7 +1295,8 @@
     "carousel": {
       "prev": "Foto anterior",
       "next": "Próxima foto"
-    }
+    },
+    "loadFailed": "Não foi possível carregar o feed. Verifique sua conexão e tente novamente."
   },
   "friends": {
     "title": "Amigos e Conexões",

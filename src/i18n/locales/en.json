@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Previous photo",
       "next": "Next photo"
-    }
+    },
+    "loadFailed": "The feed couldn’t load. Check your connection and try again."
   },
   "friends": {
     "title": "Friends & Connections",
@@ -1573,7 +1574,6 @@
     "perMonth": "/month",
     "restore": "Restore Purchases",
     "cancel": "Cancel anytime. No contracts.",
-    "socialProof": "The plan 73% of members choose.",
     "title": "Choose Your Path",
     "subtitle": "Cancel anytime. 14-day free trial on all plans.",
     "priceFree": "Free",

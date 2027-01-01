@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Vorheriges Foto",
       "next": "Nächstes Foto"
-    }
+    },
+    "loadFailed": "Der Feed konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
   },
   "friends": {
     "title": "Freunde & Verbindungen",
@@ -1573,7 +1574,6 @@
     "perMonth": "/Monat",
     "restore": "Käufe wiederherstellen",
     "cancel": "Jederzeit kündbar. Keine Verträge.",
-    "socialProof": "Der Plan, den 73 % der Mitglieder wählen.",
     "title": "Wähle deinen Weg",
     "subtitle": "Jederzeit kündbar. 14-tägige kostenlose Testphase auf allen Plänen.",
     "priceFree": "Kostenlos",

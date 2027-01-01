@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
-import { useSubscriptionStore, type TierLevel } from '@/stores/subscriptionStore';
+import { useSubscriptionStore, FEATURE_TIER, type TierLevel } from '@/stores/subscriptionStore';
 import { Lock, Sparkles, Zap, Crown } from 'lucide-react';
 
 interface Props {
@@ -35,7 +35,8 @@ export function PaywallGate({ feature, children, fallbackTier }: Props) {
 
   if (hasAccess(feature)) return <>{children}</>;
 
-  const required = fallbackTier || 'premium';
+  // Name the plan the lock actually asks for.
+  const required = FEATURE_TIER[feature] || fallbackTier || 'premium';
   const config = TIER_CONFIG[required] || TIER_CONFIG.premium;
 
   return (

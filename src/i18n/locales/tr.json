@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Önceki fotoğraf",
       "next": "Sonraki fotoğraf"
-    }
+    },
+    "loadFailed": "Akış yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin."
   },
   "friends": {
     "title": "Arkadaslar ve Baglantilar",
@@ -1573,7 +1574,6 @@
     "perMonth": "/ay",
     "restore": "Satin Alimlari Geri Yukle",
     "cancel": "Istediginiz zaman iptal edin. Sozlesme yok.",
-    "socialProof": "Uyelerin %73'unun tercih ettigi plan.",
     "title": "Yolunuzu Secin",
     "subtitle": "Istediginiz zaman iptal edin. Tum planlarda 14 gunluk ucretsiz deneme.",
     "priceFree": "Ucretsiz",

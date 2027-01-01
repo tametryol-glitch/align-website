@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Forrige bilde",
       "next": "Neste bilde"
-    }
+    },
+    "loadFailed": "Feeden kunne ikke lastes inn. Sjekk tilkoblingen og prøv igjen."
   },
   "friends": {
     "title": "Venner og forbindelser",
@@ -1573,7 +1574,6 @@
     "perMonth": "/måned",
     "restore": "Gjenopprett kjøp",
     "cancel": "Avslutt når som helst. Ingen kontrakter.",
-    "socialProof": "Planen som 73 % av medlemmene velger.",
     "title": "Velg din vei",
     "subtitle": "Avbryt når som helst. 14-dagers gratis prøveperiode på alle planer.",
     "priceFree": "Gratis",

@@ -1436,7 +1436,7 @@ export default function FeedPage() {
         </div>
       )}
 
-      {!loading && posts.length === 0 && (
+      {!loading && !feedError && posts.length === 0 && (
         <div className="card text-center py-16">
           <span className="text-5xl block mb-4">✨</span>
           <h2 className="text-lg font-semibold text-text-primary mb-2">{t('feed.empty.title')}</h2>
@@ -1450,10 +1450,9 @@ export default function FeedPage() {
       <div className="space-y-4">
         {feedError && (
           <div className="card border border-red-400/40 bg-red-500/10 text-center py-6 px-4">
-            <p className="text-sm text-red-200 mb-1">The feed couldn’t load.</p>
-            <p className="text-xs text-text-muted break-words mb-3">{feedError}</p>
+            <p className="text-sm text-red-200 mb-3">{t('feed.loadFailed')}</p>
             <button onClick={() => loadFeed()} className="text-xs px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 hover:bg-white/20">
-              Try again
+              {t('common.tryAgain')}
             </button>
           </div>
         )}

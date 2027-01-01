@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Foto anterior",
       "next": "Foto siguiente"
-    }
+    },
+    "loadFailed": "No se pudo cargar el muro. Revisa tu conexión e inténtalo de nuevo."
   },
   "friends": {
     "title": "Amigos y Conexiones",
@@ -1573,7 +1574,6 @@
     "perMonth": "/mes",
     "restore": "Restaurar compras",
     "cancel": "Cancela en cualquier momento. Sin contratos.",
-    "socialProof": "El plan que elige el 73% de los miembros.",
     "title": "Elige tu camino",
     "subtitle": "Cancela en cualquier momento. Prueba gratuita de 14 dias en todos los planes.",
     "priceFree": "Gratis",

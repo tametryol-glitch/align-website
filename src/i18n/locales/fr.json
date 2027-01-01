@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Photo précédente",
       "next": "Photo suivante"
-    }
+    },
+    "loadFailed": "Impossible de charger le fil. Vérifie ta connexion et réessaie."
   },
   "friends": {
     "title": "Amis et Connexions",
@@ -1573,7 +1574,6 @@
     "perMonth": "/mois",
     "restore": "Restaurer les achats",
     "cancel": "Annulez a tout moment. Sans engagement.",
-    "socialProof": "Le plan choisi par 73 % des membres.",
     "title": "Choisissez votre voie",
     "subtitle": "Annulez a tout moment. Essai gratuit de 14 jours sur tous les forfaits.",
     "priceFree": "Gratuit",

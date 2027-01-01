@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Poprzednie zdjęcie",
       "next": "Następne zdjęcie"
-    }
+    },
+    "loadFailed": "Nie udało się załadować tablicy. Sprawdź połączenie i spróbuj ponownie."
   },
   "friends": {
     "title": "Znajomi i połączenia",
@@ -1573,7 +1574,6 @@
     "perMonth": "/miesiąc",
     "restore": "Przywróć zakupy",
     "cancel": "Anuluj w dowolnym momencie. Bez umów.",
-    "socialProof": "Plan, który wybiera 73% członków.",
     "title": "Wybierz swoją drogę",
     "subtitle": "Anuluj w dowolnym momencie. 14-dniowy bezpłatny okres próbny we wszystkich planach.",
     "priceFree": "Bezpłatnie",

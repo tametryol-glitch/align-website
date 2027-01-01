@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Föregående bild",
       "next": "Nästa bild"
-    }
+    },
+    "loadFailed": "Flödet kunde inte laddas. Kontrollera din anslutning och försök igen."
   },
   "friends": {
     "title": "Vänner & Kopplingar",
@@ -1573,7 +1574,6 @@
     "perMonth": "/månad",
     "restore": "Återställ köp",
     "cancel": "Avsluta när som helst. Inga avtal.",
-    "socialProof": "Planen som 73 % av medlemmarna väljer.",
     "title": "Välj din väg",
     "subtitle": "Avsluta när som helst. 14-dagars kostnadsfri provperiod på alla paket.",
     "priceFree": "Gratis",

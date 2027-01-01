@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Forrige billede",
       "next": "Næste billede"
-    }
+    },
+    "loadFailed": "Feedet kunne ikke indlæses. Tjek din forbindelse, og prøv igen."
   },
   "friends": {
     "title": "Venner og forbindelser",
@@ -1573,7 +1574,6 @@
     "perMonth": "/maned",
     "restore": "Gendan koeb",
     "cancel": "Opsig nar som helst. Ingen kontrakter.",
-    "socialProof": "Den plan, som 73 % af medlemmerne vaelger.",
     "title": "Vaelg din vej",
     "subtitle": "Annuller nar som helst. 14-dages gratis proeveperiode pa alle planer.",
     "priceFree": "Gratis",

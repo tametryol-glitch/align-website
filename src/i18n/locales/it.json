@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Foto precedente",
       "next": "Foto successiva"
-    }
+    },
+    "loadFailed": "Impossibile caricare il feed. Controlla la connessione e riprova."
   },
   "friends": {
     "title": "Amici e connessioni",
@@ -1573,7 +1574,6 @@
     "perMonth": "/mese",
     "restore": "Ripristina acquisti",
     "cancel": "Cancella in qualsiasi momento. Nessun contratto.",
-    "socialProof": "Il piano scelto dal 73% dei membri.",
     "title": "Scegli il tuo cammino",
     "subtitle": "Annulla in qualsiasi momento. Prova gratuita di 14 giorni su tutti i piani.",
     "priceFree": "Gratis",

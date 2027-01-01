@@ -1068,7 +1068,8 @@
     "carousel": {
       "prev": "Vorige foto",
       "next": "Volgende foto"
-    }
+    },
+    "loadFailed": "De feed kon niet worden geladen. Controleer je verbinding en probeer het opnieuw."
   },
   "friends": {
     "title": "Vrienden & Connecties",
@@ -1573,7 +1574,6 @@
     "perMonth": "/maand",
     "restore": "Aankopen herstellen",
     "cancel": "Op elk moment opzegbaar. Geen contracten.",
-    "socialProof": "Het plan dat 73% van de leden kiest.",
     "title": "Kies jouw weg",
     "subtitle": "Op elk moment opzegbaar. 14 dagen gratis proefperiode op alle pakketten.",
     "priceFree": "Gratis",

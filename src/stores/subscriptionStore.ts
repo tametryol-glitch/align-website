@@ -42,13 +42,13 @@ export const FEATURE_TIER: Record<string, TierLevel> = {
   transits_basic: 'free',
   transits_full: 'starter',
   galactic_clock: 'free',
+  angel_numbers: 'free',
   // Starter — i.e. ANY paying subscriber (rank >= starter) gets these
   zodisphere_3d: 'starter', // 3D globe: unlimited on any paid plan; free tier is capped at FREE_ZODISPHERE_3D_VIEWS
   natal_full: 'starter',
   cosmic_journal: 'starter',
   soul_gifts: 'starter',
   soul_memory: 'starter',
-  angel_numbers: 'starter',
   soul_ascension: 'starter',
   chart_adjuster: 'starter',
   // Light
@@ -58,7 +58,6 @@ export const FEATURE_TIER: Record<string, TierLevel> = {
   cosmic_matches: 'light',
   soul_fragments: 'light',
   saved_charts: 'light',
-  arabic_parts: 'light',
   athletes: 'light',
   cosmic_index: 'light',
   // Premium
@@ -67,11 +66,12 @@ export const FEATURE_TIER: Record<string, TierLevel> = {
   human_design: 'premium',
   starseed: 'premium',
   financial: 'premium',
-  acg: 'premium',
+  acg: 'pro',
   tarot: 'premium',
   midpoints: 'premium',
   transit_reading: 'premium',
   ai_personal_reading: 'premium',
+  arabic_parts: 'premium',
   world_echo: 'premium',
   galactic_forecast: 'premium',
   dream_oracle: 'premium',
