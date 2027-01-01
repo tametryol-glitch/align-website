@@ -245,6 +245,7 @@ export default function AIAstrologerPage() {
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState('');
+  const [readingsLeft, setReadingsLeft] = useState<number | null>(null);
   const [chartData, setChartData] = useState<any>(null);
   const [chartLoading, setChartLoading] = useState(false);
   const [chartCtx, setChartCtx] = useState<ChartContext | null>(null);
@@ -374,6 +375,16 @@ export default function AIAstrologerPage() {
     setIsRecording(false);
   }, []);
 
+  // Plan allowance plus referral bonuses. Stays hidden if it cannot be read.
+  const loadReadingsLeft = useCallback(() => {
+    api.getAiAllowance()
+      .then((a: any) => { if (typeof a?.total_left === 'number') setReadingsLeft(a.total_left); })
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (session?.access_token) loadReadingsLeft();
+  }, [session?.access_token, loadReadingsLeft]);
+
   // Direct send function (used by STT and suggested prompts)
   function handleSendDirect(text: string) {
     if (!text || streaming) return;
@@ -430,6 +441,8 @@ export default function AIAstrologerPage() {
           messages: apiMessages,
           type: 'astrologer_chat',
           chart_context: true,
+          // The member sent this, so it may use a free or bonus reading.
+          user_initiated: true,
         },
         (chunk) => {
           fullText += chunk;
@@ -444,6 +457,7 @@ export default function AIAstrologerPage() {
         },
         () => {
           setStreaming(false);
+          loadReadingsLeft();
           // Auto-speak when voice mode is on
           if (voiceMode && fullText && lastAssistantIdRef.current === assistantMessage.id) {
             const speakText = prepareSpeechText(fullText);
@@ -461,7 +475,10 @@ export default function AIAstrologerPage() {
       );
     } catch (err: any) {
       setStreaming(false);
-      setError(err.message);
+      setError(String(err.message).includes(' 429')
+        ? t('aiAstrologer.noCredits', "You've used all your AI readings for this month.")
+        : err.message);
+      loadReadingsLeft();
       setMessages((prev) => prev.slice(0, -1));
     }
   }
@@ -729,6 +746,13 @@ export default function AIAstrologerPage() {
           <div className="w-4 h-4 border-2 border-accent-primary border-t-transparent rounded-full animate-spin" />
           <span className="text-sm text-accent-primary">Transcribing your message...</span>
         </div>
+      )}
+
+      {readingsLeft !== null && (
+        <p className="text-xs text-center text-gray-400 mb-1">
+          {t('aiAstrologer.readingsRemaining', { count: readingsLeft, defaultValue: '{{count}} readings remaining' })}
+          {readingsLeft === 0 && <> · <Link href="/pricing" className="underline">{t('aiAstrologer.upgradeForMore', 'Upgrade your plan for more readings.')}</Link></>}
+        </p>
       )}
 
       {/* Error */}

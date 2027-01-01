@@ -3527,5 +3527,10 @@
     "failTitle": "Could not recover",
     "failBody": "Please try again in a moment.",
     "link": "Recover {{count}}-day streak"
+  },
+  "aiAstrologer": {
+    "noCredits": "You've used all your AI readings for this month.",
+    "upgradeForMore": "Upgrade your plan for more readings.",
+    "readingsRemaining": "{{count}} readings remaining"
   }
 }

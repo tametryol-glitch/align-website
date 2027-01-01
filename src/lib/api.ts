@@ -341,6 +341,11 @@ class AlignAPI {
     return this.request('/subscription/status');
   }
 
+  /** AI readings left this month, including referral bonuses. */
+  async getAiAllowance() {
+    return this.request('/ai/allowance');
+  }
+
   // AI Streaming
   async streamAIInterpretation(
     data: any,

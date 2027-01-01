@@ -3476,5 +3476,10 @@
     "failTitle": "Récupération impossible",
     "failBody": "Veuillez réessayer dans un instant.",
     "link": "Récupérer la série de {{count}} jours"
+  },
+  "aiAstrologer": {
+    "noCredits": "Vous avez utilisé toutes vos lectures IA ce mois-ci.",
+    "upgradeForMore": "Passez à un forfait supérieur pour plus de lectures.",
+    "readingsRemaining": "{{count}} lectures restantes"
   }
 }
