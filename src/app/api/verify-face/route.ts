@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'verificationId required' }, { status: 400 });
     }
 
-    const result = await runFaceVerification(verificationId);
+    const result = await runFaceVerification(verificationId, user.id);
 
     return NextResponse.json({
       status: result.status,

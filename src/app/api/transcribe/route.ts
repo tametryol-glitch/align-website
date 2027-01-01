@@ -127,9 +127,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Per-user daily cap (soft, best-effort).
+  // The paid fallback is for signed-in members only, with a per-user daily cap.
   const uid = await getUserId();
-  if (uid && !withinDailyLimit(uid)) {
+  if (!uid) {
+    return NextResponse.json({ error: 'Sign in to use auto-captions.' }, { status: 401 });
+  }
+  if (!withinDailyLimit(uid)) {
     return NextResponse.json(
       { error: `Daily caption limit reached (${DAILY_LIMIT}/day). Try again tomorrow.` },
       { status: 429 },

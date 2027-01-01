@@ -135,7 +135,7 @@ function decideStatus(confidence: number): VerificationDecision {
   return 'rejected';
 }
 
-export async function runFaceVerification(verificationId: string): Promise<{
+export async function runFaceVerification(verificationId: string, callerId: string): Promise<{
   status: VerificationDecision;
   confidence: number;
   provider: string;
@@ -148,7 +148,8 @@ export async function runFaceVerification(verificationId: string): Promise<{
     .eq('id', verificationId)
     .single();
 
-  if (vErr || !verification) {
+  // Someone else's record reads the same as a missing one.
+  if (vErr || !verification || verification.user_id !== callerId) {
     throw new Error('Verification record not found');
   }
 
