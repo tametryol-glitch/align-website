@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Bu ay için tüm AI okumalarınızı kullandınız.",
     "upgradeForMore": "Daha fazla okuma için planınızı yükseltin.",
-    "readingsRemaining": "{{count}} okuma kaldı"
+    "readingsRemaining": "{{count}} okuma kaldı",
+    "voiceUnavailable": "Ses kullanılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+    "micDenied": "Mikrofon erişimi reddedildi. Lütfen mikrofon iznini verin.",
+    "transcribeFailed": "Ses yazıya dökülemedi. Lütfen tekrar deneyin."
   }
 }

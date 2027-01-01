@@ -333,11 +333,11 @@ export default function AIAstrologerPage() {
       });
     } catch (err: any) {
       console.error('[AIAstrologer] TTS error:', err?.message || err);
-      setError('Voice unavailable. Check your connection and try again.');
+      setError(t('aiAstrologer.voiceUnavailable', 'Voice unavailable. Check your connection and try again.'));
       setIsSpeaking(false);
       setSpeakingMsgId(null);
     }
-  }, [isSpeaking, speakingMsgId, selectedVoice]);
+  }, [isSpeaking, speakingMsgId, selectedVoice, t]);
 
   // ─── Voice: Start recording ───
   const handleStartRecording = useCallback(async () => {
@@ -347,9 +347,9 @@ export default function AIAstrologerPage() {
     } catch (err) {
       console.error('[AIAstrologer] Record start error:', err);
       setIsRecording(false);
-      setError('Microphone access denied. Please allow microphone permissions.');
+      setError(t('aiAstrologer.micDenied', 'Microphone access denied. Please allow microphone permissions.'));
     }
-  }, []);
+  }, [t]);
 
   // ─── Voice: Stop recording & transcribe ───
   const handleStopRecording = useCallback(async () => {
@@ -363,11 +363,11 @@ export default function AIAstrologerPage() {
       }
     } catch (err) {
       console.error('[AIAstrologer] Transcription error:', err);
-      setError('Failed to transcribe audio. Please try again.');
+      setError(t('aiAstrologer.transcribeFailed', 'Failed to transcribe audio. Please try again.'));
     } finally {
       setIsTranscribing(false);
     }
-  }, []);
+  }, [t]);
 
   // ─── Voice: Cancel recording ───
   const handleCancelRecording = useCallback(() => {

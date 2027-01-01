@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "今月のAIリーディングをすべて使い切りました。",
     "upgradeForMore": "プランをアップグレードしてリーディングを増やしましょう。",
-    "readingsRemaining": "残り {{count}} 回のリーディング"
+    "readingsRemaining": "残り {{count}} 回のリーディング",
+    "voiceUnavailable": "音声を利用できません。接続を確認して、もう一度お試しください。",
+    "micDenied": "マイクへのアクセスが拒否されました。マイクの使用を許可してください。",
+    "transcribeFailed": "音声の文字起こしに失敗しました。もう一度お試しください。"
   }
 }

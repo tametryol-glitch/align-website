@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Vous avez utilisé toutes vos lectures IA ce mois-ci.",
     "upgradeForMore": "Passez à un forfait supérieur pour plus de lectures.",
-    "readingsRemaining": "{{count}} lectures restantes"
+    "readingsRemaining": "{{count}} lectures restantes",
+    "voiceUnavailable": "Voix indisponible. Vérifie ta connexion et réessaie.",
+    "micDenied": "Accès au micro refusé. Autorise l’accès au microphone.",
+    "transcribeFailed": "La transcription de l’audio a échoué. Réessaie."
   }
 }

@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Wykorzystałeś wszystkie odczyty AI w tym miesiącu.",
     "upgradeForMore": "Zaktualizuj swój plan, aby uzyskać więcej odczytów.",
-    "readingsRemaining": "Pozostało {{count}} odczytów"
+    "readingsRemaining": "Pozostało {{count}} odczytów",
+    "voiceUnavailable": "Głos jest niedostępny. Sprawdź połączenie i spróbuj ponownie.",
+    "micDenied": "Odmówiono dostępu do mikrofonu. Zezwól na korzystanie z mikrofonu.",
+    "transcribeFailed": "Nie udało się przepisać nagrania. Spróbuj ponownie."
   }
 }

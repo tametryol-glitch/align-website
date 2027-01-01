@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Olet käyttänyt kaikki tekoälylukemasi tässä kuussa.",
     "upgradeForMore": "Päivitä pakettisi saadaksesi lisää lukemia.",
-    "readingsRemaining": "{{count}} lukemaa jäljellä"
+    "readingsRemaining": "{{count}} lukemaa jäljellä",
+    "voiceUnavailable": "Ääni ei ole käytettävissä. Tarkista yhteytesi ja yritä uudelleen.",
+    "micDenied": "Mikrofonin käyttö estettiin. Salli mikrofonin käyttö.",
+    "transcribeFailed": "Äänen litterointi epäonnistui. Yritä uudelleen."
   }
 }

@@ -3534,6 +3534,9 @@
   "aiAstrologer": {
     "noCredits": "你本月的 AI 解读次数已用完。",
     "upgradeForMore": "升级套餐获取更多解读。",
-    "readingsRemaining": "剩余 {{count}} 次解读"
+    "readingsRemaining": "剩余 {{count}} 次解读",
+    "voiceUnavailable": "语音暂不可用。请检查网络连接后重试。",
+    "micDenied": "麦克风访问被拒绝。请允许使用麦克风。",
+    "transcribeFailed": "音频转写失败，请重试。"
   }
 }

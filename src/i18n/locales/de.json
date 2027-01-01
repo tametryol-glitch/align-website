@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Du hast alle deine KI-Deutungen für diesen Monat aufgebraucht.",
     "upgradeForMore": "Upgrade deinen Plan für mehr Deutungen.",
-    "readingsRemaining": "{{count}} Deutungen übrig"
+    "readingsRemaining": "{{count}} Deutungen übrig",
+    "voiceUnavailable": "Stimme nicht verfügbar. Prüfe deine Verbindung und versuche es erneut.",
+    "micDenied": "Mikrofonzugriff verweigert. Bitte erlaube den Zugriff auf das Mikrofon.",
+    "transcribeFailed": "Die Audioaufnahme konnte nicht transkribiert werden. Bitte versuche es erneut."
   }
 }

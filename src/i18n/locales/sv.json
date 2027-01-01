@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Du har använt alla dina AI-tolkningar för denna månad.",
     "upgradeForMore": "Uppgradera din plan för fler tolkningar.",
-    "readingsRemaining": "{{count}} tolkningar kvar"
+    "readingsRemaining": "{{count}} tolkningar kvar",
+    "voiceUnavailable": "Rösten är inte tillgänglig. Kontrollera din anslutning och försök igen.",
+    "micDenied": "Åtkomst till mikrofonen nekades. Tillåt att mikrofonen används.",
+    "transcribeFailed": "Det gick inte att transkribera ljudet. Försök igen."
   }
 }

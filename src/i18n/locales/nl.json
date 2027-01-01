@@ -3531,6 +3531,9 @@
   "aiAstrologer": {
     "noCredits": "Je hebt al je AI-lezingen voor deze maand gebruikt.",
     "upgradeForMore": "Upgrade je plan voor meer lezingen.",
-    "readingsRemaining": "{{count}} lezingen over"
+    "readingsRemaining": "{{count}} lezingen over",
+    "voiceUnavailable": "Stem niet beschikbaar. Controleer je verbinding en probeer het opnieuw.",
+    "micDenied": "Toegang tot de microfoon geweigerd. Sta het gebruik van de microfoon toe.",
+    "transcribeFailed": "Audio uitschrijven is mislukt. Probeer het opnieuw."
   }
 }
