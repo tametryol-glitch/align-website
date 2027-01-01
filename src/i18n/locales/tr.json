@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Hızlı Gönderi",
       "viewReadings": "Okumaları Gör",
-      "viewCommunities": "Toplulukları Keşfet"
+      "viewCommunities": "Toplulukları Keşfet",
+      "addBirthData": "Bunların doğrudan haritanızdan alınması için doğum tarihinizi, saatinizi ve yerinizi ekleyin.",
+      "addBirthDataLink": "Doğum bilgilerini ekle"
     },
     "trending": {
       "title": "Trend Olanlar",
@@ -1732,7 +1734,8 @@
         "Ruh Hediyeleri ve Ruh Hafızası erişimi"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Zaten etkin bir aboneliğiniz var, bu yüzden ikinci bir abonelik için ücret almadan işlemi durdurduk. Önce mevcut planınızı iptal edin, sonra yenisini seçin."
   },
   "courses": {
     "title": "Astroloji Ogren",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Yaratıcı Stüdyo",
       "globalIntelligence": "Küresel İçgörü",
       "zodisphere": "Zodisphere",
-      "affiliates": "Satış Ortaklığı"
+      "affiliates": "Satış Ortaklığı",
+      "create": "Oluştur"
     },
     "feedCard": {
       "like": "Begen",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Toplam Tıklama",
         "signups": "Kayıtlar",
         "conversions": "Dönüşümler",
-        "conversionRate": "Dönüşüm Oranı"
+        "conversionRate": "Dönüşüm Oranı",
+        "epc": "Tıklama başına"
       },
       "earnings": {
         "totalEarned": "Toplam Kazanç",
@@ -2552,7 +2557,8 @@
         "overview": "Genel Bakış",
         "conversions": "Dönüşümler",
         "clicks": "Tıklamalar",
-        "payouts": "Ödemeler"
+        "payouts": "Ödemeler",
+        "promote": "Tanıt"
       },
       "recentConversions": "Son Dönüşümler",
       "noConversionsShare": "Henüz dönüşüm yok. Başlamak için bağlantınızı paylaşın!",
@@ -2590,6 +2596,51 @@
         "signup": "kayıt",
         "purchase": "satın alma",
         "renewal": "yenileme"
+      },
+      "payout": {
+        "title": "Ödeme ilerlemesi",
+        "toGo": "{{threshold}} ödeme eşiğine {{amount}} kaldı",
+        "ready": "{{threshold}} alt sınırını geçtiniz — ödemeniz {{date}} tarihinde yapılacak.",
+        "nextPayout": "Sonraki ödeme",
+        "estimatedNext": "Tahmini sonraki ödeme",
+        "pending": "Onay bekliyor",
+        "reversed": "Geri alınan (iadeler)",
+        "reversedNote": "Yönlendirdiğiniz bir ödeme iade edilir veya itirazla geri çekilirse komisyon geri alınır."
+      },
+      "referrals": {
+        "title": "Referanslarınız",
+        "active": "Aktif aboneler",
+        "lifetime": "Toplam müşteri",
+        "mrr": "Tahmini aylık gelir",
+        "churned": "Ayrılanlar",
+        "note": "Son 35 gündeki yinelenen ödemelere göre tahmin edilmiştir."
+      },
+      "trend": {
+        "title": "Son 30 gün",
+        "clicks": "Tıklamalar",
+        "conversions": "Dönüşümler"
+      },
+      "promote": {
+        "codeTitle": "Referans kodunuz",
+        "codeHint": "Bağlantınızı paylaşın veya soran herkese bu kodu verin.",
+        "swipeTitle": "Paylaşıma hazır metinler",
+        "swipeHint": "Kopyalamak için tıklayın, sonra bir gönderiye, hikâyeye veya DM'ye yapıştırın.",
+        "swipe1": "Astroloji için Align kullanıyorum — doğum haritası, transitler ve gerçekten ayrıntıya inen bir yapay zekâ astrolog. Bağlantımla ilk 2 ayında %10 indirim al: {{link}}",
+        "swipe2": "Astrolojiye meraklıysan, Align bulduğum en güzel ve en derinlikli uygulama — 26+ okuma ve gerçek bir kozmik topluluk. Bağlantımla %10 indirim 👇 {{link}}",
+        "swipe3": "Doğum haritan güneş burcundan çok daha fazlasını barındırıyor. Align hepsini açıklıyor — evler, transitler, sinastri ve dahası. Dene (%10 indirimli): {{link}}",
+        "codeCustomize": "Kodunuzu özelleştirin →",
+        "codeNoChangesLeft": "Tüm kod değiştirme haklarınızı kullandınız — yeniden değiştirmek için destekle iletişime geçin.",
+        "codeCustomizeTitle": "İnsanların hatırlayabileceği bir kod seçin",
+        "codeCustomizeHint": "3–24 karakter. {{count}} değiştirme hakkınız kaldı.",
+        "codeRules": "Yalnızca harf, rakam, tire ve alt çizgi — bir harf veya rakamla başlayıp bitmelidir.",
+        "codeUnchanged": "Bu zaten sizin kodunuz.",
+        "codeChecking": "Uygunluk kontrol ediliyor…",
+        "codeAvailable": "{{code}} kullanılabilir.",
+        "codeTaken": "Bu kod zaten alınmış. Lütfen başka bir kod seçin.",
+        "codeSave": "Kodu kaydet",
+        "codeSaving": "Kaydediliyor…",
+        "codeSaveFailed": "Bu kod kaydedilemedi. Lütfen tekrar deneyin.",
+        "codeOldLinksNote": "Eski bağlantılarınız çalışmaya devam eder — onlara tıklayan herkes yine size sayılır."
       }
     },
     "refLanding": {

@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Szybki Post",
       "viewReadings": "Zobacz Odczyty",
-      "viewCommunities": "Przeglądaj Społeczności"
+      "viewCommunities": "Przeglądaj Społeczności",
+      "addBirthData": "Dodaj datę, godzinę i miejsce urodzenia, aby te dane były pobierane prosto z Twojego horoskopu.",
+      "addBirthDataLink": "Dodaj dane urodzenia"
     },
     "trending": {
       "title": "Na czasie",
@@ -1732,7 +1734,8 @@
         "Dostęp do Soul Gifts & Soul Memory"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Masz już aktywną subskrypcję, więc zatrzymaliśmy zakup przed naliczeniem drugiej opłaty. Najpierw anuluj obecny plan, a potem wybierz nowy."
   },
   "courses": {
     "title": "Naucz się astrologii",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Studio twórcy",
       "globalIntelligence": "Globalny wgląd",
       "zodisphere": "Zodisfera",
-      "affiliates": "Partnerzy"
+      "affiliates": "Partnerzy",
+      "create": "Utwórz"
     },
     "feedCard": {
       "like": "Polub",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Łączne kliknięcia",
         "signups": "Rejestracje",
         "conversions": "Konwersje",
-        "conversionRate": "Współczynnik konwersji"
+        "conversionRate": "Współczynnik konwersji",
+        "epc": "Za kliknięcie"
       },
       "earnings": {
         "totalEarned": "Łącznie zarobiono",
@@ -2552,7 +2557,8 @@
         "overview": "Przegląd",
         "conversions": "Konwersje",
         "clicks": "Kliknięcia",
-        "payouts": "Wypłaty"
+        "payouts": "Wypłaty",
+        "promote": "Promuj"
       },
       "recentConversions": "Ostatnie konwersje",
       "noConversionsShare": "Brak konwersji. Udostępnij swój link, aby zacząć!",
@@ -2590,6 +2596,51 @@
         "signup": "rejestracja",
         "purchase": "zakup",
         "renewal": "odnowienie"
+      },
+      "payout": {
+        "title": "Postęp do wypłaty",
+        "toGo": "Brakuje {{amount}} do wypłaty od {{threshold}}",
+        "ready": "Próg {{threshold}} osiągnięty — wypłata nastąpi {{date}}.",
+        "nextPayout": "Następna wypłata",
+        "estimatedNext": "Szac. następna wypłata",
+        "pending": "Oczekuje na zatwierdzenie",
+        "reversed": "Cofnięte (zwroty)",
+        "reversedNote": "Prowizja jest cofana, gdy płatność z polecenia zostanie zwrócona lub obciążenie zostanie cofnięte (chargeback)."
+      },
+      "referrals": {
+        "title": "Twoje polecenia",
+        "active": "Aktywni subskrybenci",
+        "lifetime": "Klienci łącznie",
+        "mrr": "Szac. dochód miesięczny",
+        "churned": "Utracone",
+        "note": "Szacunek na podstawie płatności cyklicznych z ostatnich 35 dni."
+      },
+      "trend": {
+        "title": "Ostatnie 30 dni",
+        "clicks": "Kliknięcia",
+        "conversions": "Konwersje"
+      },
+      "promote": {
+        "codeTitle": "Twój kod polecający",
+        "codeHint": "Udostępnij swój link lub podaj ten kod każdemu, kto o niego poprosi.",
+        "swipeTitle": "Gotowe teksty do publikacji",
+        "swipeHint": "Kliknij, aby skopiować, a potem wklej w poście, relacji lub wiadomości prywatnej.",
+        "swipe1": "Korzystam z Align do astrologii — horoskop urodzeniowy, tranzyty i astrolog SI, który naprawdę mówi konkretnie. Odbierz 10% zniżki na pierwsze 2 miesiące z mojego linku: {{link}}",
+        "swipe2": "Jeśli interesuje Cię astrologia, Align to najpiękniejsza i najbardziej rozbudowana aplikacja, jaką znam — ponad 26 odczytów i prawdziwa kosmiczna społeczność. 10% zniżki z mojego linku 👇 {{link}}",
+        "swipe3": "Twój horoskop urodzeniowy mówi o wiele więcej niż znak słoneczny. Align rozkłada wszystko na części — domy, tranzyty, synastrię i więcej. Wypróbuj (10% zniżki): {{link}}",
+        "codeCustomize": "Dostosuj swój kod →",
+        "codeNoChangesLeft": "Wszystkie zmiany kodu zostały wykorzystane — skontaktuj się z pomocą techniczną, aby zmienić go ponownie.",
+        "codeCustomizeTitle": "Wybierz kod łatwy do zapamiętania",
+        "codeCustomizeHint": "3–24 znaki. Pozostałe zmiany: {{count}}.",
+        "codeRules": "Tylko litery, cyfry, myślniki i podkreślenia — kod musi zaczynać się i kończyć literą lub cyfrą.",
+        "codeUnchanged": "To już jest Twój kod.",
+        "codeChecking": "Sprawdzanie dostępności…",
+        "codeAvailable": "{{code}} jest dostępny.",
+        "codeTaken": "Ten kod jest już zajęty. Wybierz inny.",
+        "codeSave": "Zapisz kod",
+        "codeSaving": "Zapisywanie…",
+        "codeSaveFailed": "Nie udało się zapisać tego kodu. Spróbuj ponownie.",
+        "codeOldLinksNote": "Twoje stare linki nadal działają — każdy, kto w nie kliknie, wciąż będzie przypisany do Ciebie."
       }
     },
     "refLanding": {

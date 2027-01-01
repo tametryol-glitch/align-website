@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Snelle Post",
       "viewReadings": "Bekijk Leesingen",
-      "viewCommunities": "Blader door Gemeenschappen"
+      "viewCommunities": "Blader door Gemeenschappen",
+      "addBirthData": "Voeg je geboortedatum, -tijd en -plaats toe, zodat dit rechtstreeks uit je horoscoop komt.",
+      "addBirthDataLink": "Geboortegegevens toevoegen"
     },
     "trending": {
       "title": "Trending",
@@ -1732,7 +1734,8 @@
         "Toegang tot Zielsgeschenken & Zielgeheugen"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Je hebt al een actief abonnement, dus we zijn gestopt voordat we je een tweede in rekening brachten. Zeg eerst je huidige pakket op en kies dan het nieuwe."
   },
   "courses": {
     "title": "Astrologie leren",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Creator Studio",
       "globalIntelligence": "Wereldwijde intelligentie",
       "zodisphere": "De Zodisfeer",
-      "affiliates": "Affiliates"
+      "affiliates": "Affiliates",
+      "create": "Maken"
     },
     "feedCard": {
       "like": "Leuk",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Totaal aantal klikken",
         "signups": "Aanmeldingen",
         "conversions": "Conversies",
-        "conversionRate": "Conversieratio"
+        "conversionRate": "Conversieratio",
+        "epc": "Per klik"
       },
       "earnings": {
         "totalEarned": "Totaal verdiend",
@@ -2552,7 +2557,8 @@
         "overview": "Overzicht",
         "conversions": "Conversies",
         "clicks": "Klikken",
-        "payouts": "Uitbetalingen"
+        "payouts": "Uitbetalingen",
+        "promote": "Promoten"
       },
       "recentConversions": "Recente conversies",
       "noConversionsShare": "Nog geen conversies. Deel je link om te beginnen!",
@@ -2590,6 +2596,51 @@
         "signup": "aanmelding",
         "purchase": "aankoop",
         "renewal": "verlenging"
+      },
+      "payout": {
+        "title": "Voortgang uitbetaling",
+        "toGo": "Nog {{amount}} tot je uitbetaling van {{threshold}}",
+        "ready": "Je hebt het minimum van {{threshold}} gehaald — je wordt op {{date}} uitbetaald.",
+        "nextPayout": "Volgende uitbetaling",
+        "estimatedNext": "Gesch. volgende uitbetaling",
+        "pending": "Wacht op goedkeuring",
+        "reversed": "Teruggedraaid (terugbetalingen)",
+        "reversedNote": "Commissie wordt teruggedraaid wanneer een doorverwezen betaling wordt terugbetaald of gestorneerd."
+      },
+      "referrals": {
+        "title": "Je verwijzingen",
+        "active": "Actieve abonnees",
+        "lifetime": "Klanten in totaal",
+        "mrr": "Gesch. maandinkomen",
+        "churned": "Afgehaakt",
+        "note": "Geschat op basis van terugkerende betalingen in de afgelopen 35 dagen."
+      },
+      "trend": {
+        "title": "Afgelopen 30 dagen",
+        "clicks": "Klikken",
+        "conversions": "Conversies"
+      },
+      "promote": {
+        "codeTitle": "Je verwijzingscode",
+        "codeHint": "Deel je link, of geef deze code aan iedereen die erom vraagt.",
+        "swipeTitle": "Kant-en-klare teksten",
+        "swipeHint": "Klik om te kopiëren en plak het in een post, story of DM.",
+        "swipe1": "Ik gebruik Align voor mijn astrologie — geboortehoroscoop, transits en een AI-astroloog die echt concreet wordt. Krijg 10% korting op je eerste 2 maanden met mijn link: {{link}}",
+        "swipe2": "Als je van astrologie houdt: Align is de mooiste en meest diepgaande app die ik heb gevonden — 26+ lezingen en een echte kosmische community. 10% korting met mijn link 👇 {{link}}",
+        "swipe3": "Je geboortehoroscoop bevat veel meer dan je zonneteken. Align legt alles uit — huizen, transits, synastrie en meer. Probeer het (10% korting): {{link}}",
+        "codeCustomize": "Pas je code aan →",
+        "codeNoChangesLeft": "Je hebt al je codewijzigingen gebruikt — neem contact op met support om hem opnieuw te wijzigen.",
+        "codeCustomizeTitle": "Kies een code die mensen kunnen onthouden",
+        "codeCustomizeHint": "3–24 tekens. Je hebt nog {{count}} wijziging(en).",
+        "codeRules": "Alleen letters, cijfers, koppeltekens en underscores — moet beginnen en eindigen met een letter of cijfer.",
+        "codeUnchanged": "Dat is al je code.",
+        "codeChecking": "Beschikbaarheid controleren…",
+        "codeAvailable": "{{code}} is beschikbaar.",
+        "codeTaken": "Die code is al bezet. Kies een andere.",
+        "codeSave": "Code opslaan",
+        "codeSaving": "Opslaan…",
+        "codeSaveFailed": "Kon die code niet opslaan. Probeer het opnieuw.",
+        "codeOldLinksNote": "Je oude links blijven werken — iedereen die erop klikt, wordt nog steeds aan jou toegekend."
       }
     },
     "refLanding": {

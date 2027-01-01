@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Hurtig post",
       "viewReadings": "Se læsninger",
-      "viewCommunities": "Udforsk fællesskaber"
+      "viewCommunities": "Udforsk fællesskaber",
+      "addBirthData": "Tilføj din fødselsdato, dit fødselstidspunkt og fødested, så disse hentes direkte fra dit horoskop.",
+      "addBirthDataLink": "Tilføj fødselsoplysninger"
     },
     "trending": {
       "title": "Tendens",
@@ -1732,7 +1734,8 @@
         "Sjæl Gaver & Sjæl Hukommelse adgang"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Du har allerede et aktivt abonnement, så vi stoppede, før du blev opkrævet for endnu et. Opsig din nuværende plan først, og vælg derefter den nye."
   },
   "courses": {
     "title": "Laer astrologi",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Creator Studio",
       "globalIntelligence": "Global intelligens",
       "zodisphere": "Zodisfæren",
-      "affiliates": "Affiliates"
+      "affiliates": "Affiliates",
+      "create": "Opret"
     },
     "feedCard": {
       "like": "Lik",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Klik i alt",
         "signups": "Tilmeldinger",
         "conversions": "Konverteringer",
-        "conversionRate": "Konverteringsrate"
+        "conversionRate": "Konverteringsrate",
+        "epc": "Pr. klik"
       },
       "earnings": {
         "totalEarned": "Optjent i alt",
@@ -2552,7 +2557,8 @@
         "overview": "Oversigt",
         "conversions": "Konverteringer",
         "clicks": "Klik",
-        "payouts": "Udbetalinger"
+        "payouts": "Udbetalinger",
+        "promote": "Promover"
       },
       "recentConversions": "Seneste konverteringer",
       "noConversionsShare": "Ingen konverteringer endnu. Del dit link for at komme i gang!",
@@ -2590,6 +2596,51 @@
         "signup": "tilmelding",
         "purchase": "køb",
         "renewal": "fornyelse"
+      },
+      "payout": {
+        "title": "Status for udbetaling",
+        "toGo": "{{amount}} tilbage til din udbetaling på {{threshold}}",
+        "ready": "Du har nået minimumsbeløbet på {{threshold}} – du får udbetaling den {{date}}.",
+        "nextPayout": "Næste udbetaling",
+        "estimatedNext": "Anslået næste udbetaling",
+        "pending": "Afventer godkendelse",
+        "reversed": "Tilbageført (refusioner)",
+        "reversedNote": "Provisionen tilbageføres, når en henvist betaling refunderes eller tilbagekaldes."
+      },
+      "referrals": {
+        "title": "Dine henvisninger",
+        "active": "Aktive abonnenter",
+        "lifetime": "Kunder i alt",
+        "mrr": "Anslået månedlig indtægt",
+        "churned": "Frafaldne",
+        "note": "Anslået ud fra tilbagevendende betalinger de seneste 35 dage."
+      },
+      "trend": {
+        "title": "Seneste 30 dage",
+        "clicks": "Klik",
+        "conversions": "Konverteringer"
+      },
+      "promote": {
+        "codeTitle": "Din henvisningskode",
+        "codeHint": "Del dit link, eller giv denne kode til alle, der spørger.",
+        "swipeTitle": "Færdige tekster til opslag",
+        "swipeHint": "Klik for at kopiere, og indsæt så i et opslag, en story eller en DM.",
+        "swipe1": "Jeg bruger Align til min astrologi – fødselshoroskop, transitter og en AI-astrolog, der faktisk går i detaljer. Få 10 % rabat på dine første 2 måneder med mit link: {{link}}",
+        "swipe2": "Hvis du er til astrologi, er Align den smukkeste og mest dybdegående app, jeg har fundet – 26+ tolkninger og et ægte kosmisk fællesskab. 10 % rabat med mit link 👇 {{link}}",
+        "swipe3": "Dit fødselshoroskop rummer meget mere end dit soltegn. Align gennemgår det hele – huse, transitter, synastri og mere. Prøv det (10 % rabat): {{link}}",
+        "codeCustomize": "Tilpas din kode →",
+        "codeNoChangesLeft": "Du har brugt alle dine kodeændringer – kontakt support for at ændre den igen.",
+        "codeCustomizeTitle": "Vælg en kode, folk kan huske",
+        "codeCustomizeHint": "3–24 tegn. Du har {{count}} ændring(er) tilbage.",
+        "codeRules": "Kun bogstaver, tal, bindestreger og understregninger – skal starte og slutte med et bogstav eller tal.",
+        "codeUnchanged": "Det er allerede din kode.",
+        "codeChecking": "Tjekker, om den er ledig…",
+        "codeAvailable": "{{code}} er ledig.",
+        "codeTaken": "Den kode er allerede taget. Vælg en anden.",
+        "codeSave": "Gem kode",
+        "codeSaving": "Gemmer…",
+        "codeSaveFailed": "Kunne ikke gemme den kode. Prøv igen.",
+        "codeOldLinksNote": "Dine gamle links virker stadig – alle, der klikker på dem, bliver fortsat krediteret til dig."
       }
     },
     "refLanding": {

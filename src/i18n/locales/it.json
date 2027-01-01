@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Post veloce",
       "viewReadings": "Visualizza letture",
-      "viewCommunities": "Esplora comunità"
+      "viewCommunities": "Esplora comunità",
+      "addBirthData": "Aggiungi data, ora e luogo di nascita per ricavare questi dati direttamente dal tuo tema.",
+      "addBirthDataLink": "Aggiungi dati di nascita"
     },
     "trending": {
       "title": "Tendenze",
@@ -1732,7 +1734,8 @@
         "Accesso ai Doni dell'Anima e alla Memoria dell'Anima"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Hai già un abbonamento attivo, quindi ci siamo fermati prima di addebitartene un secondo. Annulla prima il piano attuale, poi scegli quello nuovo."
   },
   "courses": {
     "title": "Impara l'astrologia",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Creator Studio",
       "globalIntelligence": "Intelligenza Globale",
       "zodisphere": "La Zodisfera",
-      "affiliates": "Affiliati"
+      "affiliates": "Affiliati",
+      "create": "Crea"
     },
     "feedCard": {
       "like": "Mi piace",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Clic totali",
         "signups": "Iscrizioni",
         "conversions": "Conversioni",
-        "conversionRate": "Tasso di conversione"
+        "conversionRate": "Tasso di conversione",
+        "epc": "Per clic"
       },
       "earnings": {
         "totalEarned": "Totale guadagnato",
@@ -2552,7 +2557,8 @@
         "overview": "Panoramica",
         "conversions": "Conversioni",
         "clicks": "Clic",
-        "payouts": "Pagamenti"
+        "payouts": "Pagamenti",
+        "promote": "Promuovi"
       },
       "recentConversions": "Conversioni recenti",
       "noConversionsShare": "Ancora nessuna conversione. Condividi il tuo link per iniziare!",
@@ -2590,6 +2596,51 @@
         "signup": "iscrizione",
         "purchase": "acquisto",
         "renewal": "rinnovo"
+      },
+      "payout": {
+        "title": "Avanzamento pagamento",
+        "toGo": "Mancano {{amount}} al tuo pagamento di {{threshold}}",
+        "ready": "Hai superato il minimo di {{threshold}}: riceverai il pagamento il {{date}}.",
+        "nextPayout": "Prossimo pagamento",
+        "estimatedNext": "Prossimo pagamento stim.",
+        "pending": "In attesa di approvazione",
+        "reversed": "Stornate (rimborsi)",
+        "reversedNote": "La commissione viene stornata quando un pagamento referral viene rimborsato o contestato (chargeback)."
+      },
+      "referrals": {
+        "title": "I tuoi referral",
+        "active": "Abbonati attivi",
+        "lifetime": "Clienti da sempre",
+        "mrr": "Entrate mensili stim.",
+        "churned": "Persi",
+        "note": "Stima basata sui pagamenti ricorrenti degli ultimi 35 giorni."
+      },
+      "trend": {
+        "title": "Ultimi 30 giorni",
+        "clicks": "Clic",
+        "conversions": "Conversioni"
+      },
+      "promote": {
+        "codeTitle": "Il tuo codice referral",
+        "codeHint": "Condividi il tuo link o dai questo codice a chiunque te lo chieda.",
+        "swipeTitle": "Testi pronti da pubblicare",
+        "swipeHint": "Clicca per copiare, poi incolla in un post, una storia o un DM.",
+        "swipe1": "Uso Align per la mia astrologia: tema natale, transiti e un astrologo IA che entra davvero nel dettaglio. Ottieni il 10% di sconto sui primi 2 mesi con il mio link: {{link}}",
+        "swipe2": "Se ti piace l'astrologia, Align è l'app più bella e approfondita che abbia trovato: oltre 26 letture e una vera community cosmica. 10% di sconto con il mio link 👇 {{link}}",
+        "swipe3": "Il tuo tema natale racchiude molto più del tuo segno solare. Align spiega tutto: case, transiti, sinastria e altro. Provala (10% di sconto): {{link}}",
+        "codeCustomize": "Personalizza il tuo codice →",
+        "codeNoChangesLeft": "Hai usato tutte le modifiche del codice: contatta l'assistenza per cambiarlo di nuovo.",
+        "codeCustomizeTitle": "Scegli un codice facile da ricordare",
+        "codeCustomizeHint": "Da 3 a 24 caratteri. Ti restano {{count}} modifica/e.",
+        "codeRules": "Solo lettere, numeri, trattini e trattini bassi; deve iniziare e finire con una lettera o un numero.",
+        "codeUnchanged": "Questo è già il tuo codice.",
+        "codeChecking": "Verifica disponibilità…",
+        "codeAvailable": "{{code}} è disponibile.",
+        "codeTaken": "Questo codice è già in uso. Scegline un altro.",
+        "codeSave": "Salva codice",
+        "codeSaving": "Salvataggio…",
+        "codeSaveFailed": "Impossibile salvare questo codice. Riprova.",
+        "codeOldLinksNote": "I tuoi vecchi link continuano a funzionare: chi li clicca viene comunque attribuito a te."
       }
     },
     "refLanding": {

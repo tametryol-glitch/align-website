@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Nopea julkaisu",
       "viewReadings": "Näe lukemiset",
-      "viewCommunities": "Selaa yhteisöjä"
+      "viewCommunities": "Selaa yhteisöjä",
+      "addBirthData": "Lisää syntymäaikasi, kellonaika ja syntymäpaikka, niin nämä haetaan suoraan kartastasi.",
+      "addBirthDataLink": "Lisää syntymätiedot"
     },
     "trending": {
       "title": "Suosituimmat",
@@ -1732,7 +1734,8 @@
         "Sielulahjat & Sielumuisti pääsy"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Sinulla on jo aktiivinen tilaus, joten keskeytimme ennen kuin sinulta veloitettiin toista. Peru ensin nykyinen tilauksesi ja valitse sitten uusi."
   },
   "courses": {
     "title": "Opi astrologiaa",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Luojastudio",
       "globalIntelligence": "Globaali näkymä",
       "zodisphere": "Zodisphere",
-      "affiliates": "Kumppanit"
+      "affiliates": "Kumppanit",
+      "create": "Luo"
     },
     "feedCard": {
       "like": "Tykkaa",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Klikkaukset yhteensä",
         "signups": "Rekisteröitymiset",
         "conversions": "Konversiot",
-        "conversionRate": "Konversioaste"
+        "conversionRate": "Konversioaste",
+        "epc": "Klikkausta kohti"
       },
       "earnings": {
         "totalEarned": "Ansaittu yhteensä",
@@ -2552,7 +2557,8 @@
         "overview": "Yleiskatsaus",
         "conversions": "Konversiot",
         "clicks": "Klikkaukset",
-        "payouts": "Maksut"
+        "payouts": "Maksut",
+        "promote": "Mainosta"
       },
       "recentConversions": "Viimeisimmät konversiot",
       "noConversionsShare": "Ei vielä konversioita. Jaa linkkisi päästäksesi alkuun!",
@@ -2590,6 +2596,51 @@
         "signup": "rekisteröityminen",
         "purchase": "osto",
         "renewal": "uusinta"
+      },
+      "payout": {
+        "title": "Maksun edistyminen",
+        "toGo": "Vielä {{amount}}, niin saavutat {{threshold}} maksurajan",
+        "ready": "Olet ylittänyt {{threshold}} vähimmäisrajan – saat maksun {{date}}.",
+        "nextPayout": "Seuraava maksu",
+        "estimatedNext": "Arvio seuraavasta maksusta",
+        "pending": "Odottaa hyväksyntää",
+        "reversed": "Perutut (hyvitykset)",
+        "reversedNote": "Provisio perutaan, kun suositellun asiakkaan maksu hyvitetään tai veloitus kiistetään."
+      },
+      "referrals": {
+        "title": "Suosittelusi",
+        "active": "Aktiiviset tilaajat",
+        "lifetime": "Asiakkaat kaikkiaan",
+        "mrr": "Arvioidut kuukausitulot",
+        "churned": "Poistuneet",
+        "note": "Arvio perustuu viimeisten 35 päivän toistuviin maksuihin."
+      },
+      "trend": {
+        "title": "Viimeiset 30 päivää",
+        "clicks": "Klikkaukset",
+        "conversions": "Konversiot"
+      },
+      "promote": {
+        "codeTitle": "Suosittelukoodisi",
+        "codeHint": "Jaa linkkisi tai anna tämä koodi kenelle tahansa, joka kysyy.",
+        "swipeTitle": "Valmiit julkaisutekstit",
+        "swipeHint": "Kopioi klikkaamalla ja liitä julkaisuun, tarinaan tai yksityisviestiin.",
+        "swipe1": "Käytän Alignia astrologiaan – syntymäkartta, transiitit ja tekoälyastrologi, joka oikeasti menee yksityiskohtiin. Saat linkilläni 10 % alennuksen kahdesta ensimmäisestä kuukaudesta: {{link}}",
+        "swipe2": "Jos astrologia kiinnostaa, Align on kaunein ja perusteellisin sovellus, jonka olen löytänyt – 26+ tulkintaa ja aito kosminen yhteisö. Linkilläni 10 % alennus 👇 {{link}}",
+        "swipe3": "Syntymäkartassasi on paljon muutakin kuin aurinkomerkki. Align käy läpi kaiken – huoneet, transiitit, synastrian ja muuta. Kokeile (10 % alennus): {{link}}",
+        "codeCustomize": "Muokkaa koodiasi →",
+        "codeNoChangesLeft": "Olet käyttänyt kaikki koodin muutoskerrat – ota yhteyttä tukeen, jos haluat vaihtaa sen uudelleen.",
+        "codeCustomizeTitle": "Valitse koodi, joka jää mieleen",
+        "codeCustomizeHint": "3–24 merkkiä. Muutoskertoja jäljellä: {{count}}.",
+        "codeRules": "Vain kirjaimia, numeroita, väliviivoja ja alaviivoja – alussa ja lopussa on oltava kirjain tai numero.",
+        "codeUnchanged": "Se on jo koodisi.",
+        "codeChecking": "Tarkistetaan saatavuutta…",
+        "codeAvailable": "{{code}} on vapaana.",
+        "codeTaken": "Koodi on jo käytössä. Valitse toinen.",
+        "codeSave": "Tallenna koodi",
+        "codeSaving": "Tallennetaan…",
+        "codeSaveFailed": "Koodia ei voitu tallentaa. Yritä uudelleen.",
+        "codeOldLinksNote": "Vanhat linkkisi toimivat edelleen – niitä klikkaavat lasketaan yhä sinulle."
       }
     },
     "refLanding": {

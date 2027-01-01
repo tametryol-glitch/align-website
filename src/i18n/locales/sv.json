@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Snabbt inlägg",
       "viewReadings": "Visa avläsningar",
-      "viewCommunities": "Bläddra bland gemenskaper"
+      "viewCommunities": "Bläddra bland gemenskaper",
+      "addBirthData": "Lägg till ditt födelsedatum, din födelsetid och födelseort så hämtas de här direkt från ditt horoskop.",
+      "addBirthDataLink": "Lägg till födelseuppgifter"
     },
     "trending": {
       "title": "Trendar",
@@ -1732,7 +1734,8 @@
         "Självgåvor & Själminne åtkomst"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Du har redan en aktiv prenumeration, så vi stoppade köpet innan du debiterades för en till. Avsluta ditt nuvarande paket först och välj sedan det nya."
   },
   "courses": {
     "title": "Lär dig astrologi",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Skaparsstudio",
       "globalIntelligence": "Global intelligens",
       "zodisphere": "Zodisfären",
-      "affiliates": "Affiliates"
+      "affiliates": "Affiliates",
+      "create": "Skapa"
     },
     "feedCard": {
       "like": "Gilla",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Totalt antal klick",
         "signups": "Registreringar",
         "conversions": "Konverteringar",
-        "conversionRate": "Konverteringsgrad"
+        "conversionRate": "Konverteringsgrad",
+        "epc": "Per klick"
       },
       "earnings": {
         "totalEarned": "Totalt intjänat",
@@ -2552,7 +2557,8 @@
         "overview": "Översikt",
         "conversions": "Konverteringar",
         "clicks": "Klick",
-        "payouts": "Utbetalningar"
+        "payouts": "Utbetalningar",
+        "promote": "Marknadsför"
       },
       "recentConversions": "Senaste konverteringarna",
       "noConversionsShare": "Inga konverteringar än. Dela din länk för att komma igång!",
@@ -2590,6 +2596,51 @@
         "signup": "registrering",
         "purchase": "köp",
         "renewal": "förnyelse"
+      },
+      "payout": {
+        "title": "Framsteg mot utbetalning",
+        "toGo": "{{amount}} kvar till din utbetalning på {{threshold}}",
+        "ready": "Du har nått minimibeloppet {{threshold}} – du får betalt {{date}}.",
+        "nextPayout": "Nästa utbetalning",
+        "estimatedNext": "Uppsk. nästa utbetalning",
+        "pending": "Väntar på godkännande",
+        "reversed": "Återförda (återbetalningar)",
+        "reversedNote": "Provisionen återförs när en värvad betalning återbetalas eller bestrids."
+      },
+      "referrals": {
+        "title": "Dina värvningar",
+        "active": "Aktiva prenumeranter",
+        "lifetime": "Kunder totalt",
+        "mrr": "Uppsk. månadsinkomst",
+        "churned": "Avslutade",
+        "note": "Uppskattat utifrån återkommande betalningar de senaste 35 dagarna."
+      },
+      "trend": {
+        "title": "Senaste 30 dagarna",
+        "clicks": "Klick",
+        "conversions": "Konverteringar"
+      },
+      "promote": {
+        "codeTitle": "Din värvningskod",
+        "codeHint": "Dela din länk, eller ge den här koden till alla som frågar.",
+        "swipeTitle": "Färdiga texter att publicera",
+        "swipeHint": "Klicka för att kopiera och klistra sedan in i ett inlägg, en story eller ett DM.",
+        "swipe1": "Jag använder Align för min astrologi – födelsehoroskop, transiter och en AI-astrolog som faktiskt går in på detaljer. Få 10 % rabatt på dina första 2 månader med min länk: {{link}}",
+        "swipe2": "Om du gillar astrologi är Align den vackraste och mest djupgående app jag har hittat – 26+ tolkningar och en riktig kosmisk gemenskap. 10 % rabatt med min länk 👇 {{link}}",
+        "swipe3": "Ditt födelsehoroskop rymmer mycket mer än ditt soltecken. Align går igenom allt – hus, transiter, synastri och mer. Testa (10 % rabatt): {{link}}",
+        "codeCustomize": "Anpassa din kod →",
+        "codeNoChangesLeft": "Du har använt alla dina kodändringar – kontakta supporten för att ändra den igen.",
+        "codeCustomizeTitle": "Välj en kod som folk kommer ihåg",
+        "codeCustomizeHint": "3–24 tecken. Du har {{count}} ändring(ar) kvar.",
+        "codeRules": "Endast bokstäver, siffror, bindestreck och understreck – måste börja och sluta med en bokstav eller siffra.",
+        "codeUnchanged": "Det är redan din kod.",
+        "codeChecking": "Kontrollerar tillgänglighet…",
+        "codeAvailable": "{{code}} är ledig.",
+        "codeTaken": "Den koden är redan upptagen. Välj en annan.",
+        "codeSave": "Spara kod",
+        "codeSaving": "Sparar…",
+        "codeSaveFailed": "Kunde inte spara den koden. Försök igen.",
+        "codeOldLinksNote": "Dina gamla länkar fungerar fortfarande – alla som klickar på dem räknas fortfarande till dig."
       }
     },
     "refLanding": {

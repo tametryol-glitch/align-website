@@ -1056,7 +1056,9 @@
       },
       "quickPost": "クイック投稿",
       "viewReadings": "リーディングを見る",
-      "viewCommunities": "コミュニティをブラウズ"
+      "viewCommunities": "コミュニティをブラウズ",
+      "addBirthData": "生年月日・出生時刻・出生地を追加すると、あなたのチャートから直接反映されます。",
+      "addBirthDataLink": "出生情報を追加"
     },
     "trending": {
       "title": "トレンド",
@@ -1732,7 +1734,8 @@
         "ソウルギフト＆ソウルメモリーアクセス"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "すでに有効なサブスクリプションがあるため、二重に請求される前に処理を中止しました。先に現在のプランを解約してから、新しいプランを選んでください。"
   },
   "courses": {
     "title": "占星術を学ぶ",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "クリエイタースタジオ",
       "globalIntelligence": "グローバルインテリジェンス",
       "zodisphere": "ゾディスフィア",
-      "affiliates": "アフィリエイト"
+      "affiliates": "アフィリエイト",
+      "create": "作成"
     },
     "feedCard": {
       "like": "いいね",
@@ -2538,7 +2542,8 @@
         "totalClicks": "総クリック数",
         "signups": "登録数",
         "conversions": "コンバージョン",
-        "conversionRate": "コンバージョン率"
+        "conversionRate": "コンバージョン率",
+        "epc": "クリックあたり"
       },
       "earnings": {
         "totalEarned": "総獲得額",
@@ -2552,7 +2557,8 @@
         "overview": "概要",
         "conversions": "コンバージョン",
         "clicks": "クリック",
-        "payouts": "支払い"
+        "payouts": "支払い",
+        "promote": "宣伝する"
       },
       "recentConversions": "最近のコンバージョン",
       "noConversionsShare": "まだコンバージョンがありません。リンクを共有して始めましょう！",
@@ -2590,6 +2596,51 @@
         "signup": "登録",
         "purchase": "購入",
         "renewal": "更新"
+      },
+      "payout": {
+        "title": "支払いまでの進捗",
+        "toGo": "{{threshold}}の支払い基準まであと{{amount}}",
+        "ready": "最低支払額の{{threshold}}に達しました。{{date}}にお支払いします。",
+        "nextPayout": "次回の支払い",
+        "estimatedNext": "次回の支払い見込み",
+        "pending": "承認待ち",
+        "reversed": "取り消し（返金）",
+        "reversedNote": "紹介経由の支払いが返金またはチャージバックされた場合、コミッションは取り消されます。"
+      },
+      "referrals": {
+        "title": "あなたの紹介",
+        "active": "有効なサブスク登録者",
+        "lifetime": "累計顧客数",
+        "mrr": "月間収入の見込み",
+        "churned": "解約済み",
+        "note": "過去35日間の継続支払いに基づく推定値です。"
+      },
+      "trend": {
+        "title": "過去30日間",
+        "clicks": "クリック数",
+        "conversions": "コンバージョン"
+      },
+      "promote": {
+        "codeTitle": "あなたの紹介コード",
+        "codeHint": "リンクを共有するか、希望する方にこのコードを伝えてください。",
+        "swipeTitle": "すぐに投稿できる文章",
+        "swipeHint": "クリックしてコピーし、投稿・ストーリー・DMに貼り付けましょう。",
+        "swipe1": "占星術にはAlignを使っています。出生チャート、トランジット、それに本当に具体的に答えてくれるAI占星術師。私のリンクから登録すると、最初の2か月が10%オフになります：{{link}}",
+        "swipe2": "占星術が好きなら、Alignは私が見つけた中で一番美しくて本格的なアプリです。26種類以上のリーディングと本物のコスミックコミュニティがあります。私のリンクから10%オフ 👇 {{link}}",
+        "swipe3": "出生チャートには、太陽星座よりもずっと多くのことが詰まっています。Alignはハウス、トランジット、シナストリーなど、すべてを読み解きます。お試しはこちら（10%オフ）：{{link}}",
+        "codeCustomize": "コードをカスタマイズ →",
+        "codeNoChangesLeft": "コードの変更回数を使い切りました。再度変更するにはサポートにお問い合わせください。",
+        "codeCustomizeTitle": "覚えやすいコードを選びましょう",
+        "codeCustomizeHint": "3～24文字。残りの変更回数は{{count}}回です。",
+        "codeRules": "使えるのは英字、数字、ハイフン、アンダースコアのみです。先頭と末尾は英字か数字にしてください。",
+        "codeUnchanged": "それはすでにあなたのコードです。",
+        "codeChecking": "利用できるか確認中…",
+        "codeAvailable": "{{code}}は利用できます。",
+        "codeTaken": "そのコードはすでに使われています。別のコードを選んでください。",
+        "codeSave": "コードを保存",
+        "codeSaving": "保存中…",
+        "codeSaveFailed": "そのコードを保存できませんでした。もう一度お試しください。",
+        "codeOldLinksNote": "以前のリンクも引き続き使えます。クリックした方は引き続きあなたの紹介として記録されます。"
       }
     },
     "refLanding": {

@@ -475,9 +475,7 @@ export default function AIAstrologerPage() {
       );
     } catch (err: any) {
       setStreaming(false);
-      setError(String(err.message).includes(' 429')
-        ? t('aiAstrologer.noCredits', "You've used all your AI readings for this month.")
-        : err.message);
+      setError(err.message);
       loadReadingsLeft();
       setMessages((prev) => prev.slice(0, -1));
     }

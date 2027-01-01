@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Raskt innlegg",
       "viewReadings": "Se lesninger",
-      "viewCommunities": "Bla gjennom fellesskap"
+      "viewCommunities": "Bla gjennom fellesskap",
+      "addBirthData": "Legg til fødselsdato, fødselstidspunkt og fødested, så hentes disse rett fra horoskopet ditt.",
+      "addBirthDataLink": "Legg til fødselsopplysninger"
     },
     "trending": {
       "title": "Trendy",
@@ -1732,7 +1734,8 @@
         "Sjelgaver & Sjelminne tilgang"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Du har allerede et aktivt abonnement, så vi stoppet før du ble belastet for ett til. Si opp den nåværende planen først, og velg deretter den nye."
   },
   "courses": {
     "title": "Lær astrologi",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Skaperstudio",
       "globalIntelligence": "Global intelligens",
       "zodisphere": "Zodisfæren",
-      "affiliates": "Partnere"
+      "affiliates": "Partnere",
+      "create": "Opprett"
     },
     "feedCard": {
       "like": "Lik",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Totalt antall klikk",
         "signups": "Registreringer",
         "conversions": "Konverteringer",
-        "conversionRate": "Konverteringsrate"
+        "conversionRate": "Konverteringsrate",
+        "epc": "Per klikk"
       },
       "earnings": {
         "totalEarned": "Totalt opptjent",
@@ -2552,7 +2557,8 @@
         "overview": "Oversikt",
         "conversions": "Konverteringer",
         "clicks": "Klikk",
-        "payouts": "Utbetalinger"
+        "payouts": "Utbetalinger",
+        "promote": "Promoter"
       },
       "recentConversions": "Nylige konverteringer",
       "noConversionsShare": "Ingen konverteringer ennå. Del lenken din for å komme i gang!",
@@ -2590,6 +2596,51 @@
         "signup": "registrering",
         "purchase": "kjøp",
         "renewal": "fornyelse"
+      },
+      "payout": {
+        "title": "Fremdrift mot utbetaling",
+        "toGo": "{{amount}} igjen til utbetalingen din på {{threshold}}",
+        "ready": "Du har nådd minstebeløpet på {{threshold}} – du får utbetalt {{date}}.",
+        "nextPayout": "Neste utbetaling",
+        "estimatedNext": "Anslått neste utbetaling",
+        "pending": "Venter på godkjenning",
+        "reversed": "Reversert (refusjoner)",
+        "reversedNote": "Provisjonen reverseres når en vervet betaling refunderes eller tilbakeføres."
+      },
+      "referrals": {
+        "title": "Vervingene dine",
+        "active": "Aktive abonnenter",
+        "lifetime": "Kunder totalt",
+        "mrr": "Anslått månedsinntekt",
+        "churned": "Frafalt",
+        "note": "Anslått ut fra gjentakende betalinger de siste 35 dagene."
+      },
+      "trend": {
+        "title": "Siste 30 dager",
+        "clicks": "Klikk",
+        "conversions": "Konverteringer"
+      },
+      "promote": {
+        "codeTitle": "Vervekoden din",
+        "codeHint": "Del lenken din, eller gi denne koden til alle som spør.",
+        "swipeTitle": "Ferdige tekster til innlegg",
+        "swipeHint": "Klikk for å kopiere, og lim så inn i et innlegg, en story eller en DM.",
+        "swipe1": "Jeg bruker Align til astrologien min – fødselshoroskop, transitter og en AI-astrolog som faktisk går i detalj. Få 10 % rabatt på de 2 første månedene med lenken min: {{link}}",
+        "swipe2": "Hvis du liker astrologi, er Align den vakreste og mest dyptgående appen jeg har funnet – 26+ tolkninger og et ekte kosmisk fellesskap. 10 % rabatt med lenken min 👇 {{link}}",
+        "swipe3": "Fødselshoroskopet ditt rommer mye mer enn soltegnet. Align går gjennom alt – hus, transitter, synastri og mer. Prøv (10 % rabatt): {{link}}",
+        "codeCustomize": "Tilpass koden din →",
+        "codeNoChangesLeft": "Du har brukt opp alle kodeendringene – kontakt kundestøtte for å endre den igjen.",
+        "codeCustomizeTitle": "Velg en kode folk husker",
+        "codeCustomizeHint": "3–24 tegn. Du har {{count}} endring(er) igjen.",
+        "codeRules": "Kun bokstaver, tall, bindestreker og understreker – må begynne og slutte med en bokstav eller et tall.",
+        "codeUnchanged": "Det er allerede koden din.",
+        "codeChecking": "Sjekker om den er ledig…",
+        "codeAvailable": "{{code}} er ledig.",
+        "codeTaken": "Den koden er allerede tatt. Velg en annen.",
+        "codeSave": "Lagre kode",
+        "codeSaving": "Lagrer…",
+        "codeSaveFailed": "Kunne ikke lagre den koden. Prøv igjen.",
+        "codeOldLinksNote": "De gamle lenkene dine virker fortsatt – alle som klikker på dem, blir fortsatt kreditert deg."
       }
     },
     "refLanding": {

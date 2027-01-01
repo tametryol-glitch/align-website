@@ -887,7 +887,8 @@
         "Acesso a Presentes da Alma e Memória da Alma"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Você já tem uma assinatura ativa, então paramos antes de cobrar uma segunda. Cancele primeiro seu plano atual e depois escolha o novo."
   },
   "courses": {
     "title": "Aprenda astrologia",
@@ -1283,7 +1284,9 @@
       },
       "quickPost": "Post Rápido",
       "viewReadings": "Ver Leituras",
-      "viewCommunities": "Navegar Comunidades"
+      "viewCommunities": "Navegar Comunidades",
+      "addBirthData": "Adicione sua data, hora e local de nascimento para que isso venha direto do seu mapa.",
+      "addBirthDataLink": "Adicionar dados de nascimento"
     },
     "trending": {
       "title": "Tendências",
@@ -2205,7 +2208,8 @@
       "creatorStudio": "Estúdio do Criador",
       "globalIntelligence": "Inteligência Global",
       "zodisphere": "A Zodisfera",
-      "affiliates": "Afiliados"
+      "affiliates": "Afiliados",
+      "create": "Criar"
     },
     "feedCard": {
       "like": "Curtir",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Cliques totais",
         "signups": "Cadastros",
         "conversions": "Conversões",
-        "conversionRate": "Taxa de conversão"
+        "conversionRate": "Taxa de conversão",
+        "epc": "Por clique"
       },
       "earnings": {
         "totalEarned": "Total ganho",
@@ -2552,7 +2557,8 @@
         "overview": "Visão geral",
         "conversions": "Conversões",
         "clicks": "Cliques",
-        "payouts": "Pagamentos"
+        "payouts": "Pagamentos",
+        "promote": "Divulgar"
       },
       "recentConversions": "Conversões recentes",
       "noConversionsShare": "Nenhuma conversão ainda. Compartilhe seu link para começar!",
@@ -2590,6 +2596,51 @@
         "signup": "cadastro",
         "purchase": "compra",
         "renewal": "renovação"
+      },
+      "payout": {
+        "title": "Progresso do pagamento",
+        "toGo": "Faltam {{amount}} para seu pagamento de {{threshold}}",
+        "ready": "Você passou do mínimo de {{threshold}} — o pagamento será feito em {{date}}.",
+        "nextPayout": "Próximo pagamento",
+        "estimatedNext": "Próximo pagamento est.",
+        "pending": "Aguardando aprovação",
+        "reversed": "Estornadas (reembolsos)",
+        "reversedNote": "A comissão é estornada quando um pagamento indicado é reembolsado ou contestado (chargeback)."
+      },
+      "referrals": {
+        "title": "Suas indicações",
+        "active": "Assinantes ativos",
+        "lifetime": "Clientes no total",
+        "mrr": "Renda mensal est.",
+        "churned": "Cancelados",
+        "note": "Estimativa com base nos pagamentos recorrentes dos últimos 35 dias."
+      },
+      "trend": {
+        "title": "Últimos 30 dias",
+        "clicks": "Cliques",
+        "conversions": "Conversões"
+      },
+      "promote": {
+        "codeTitle": "Seu código de indicação",
+        "codeHint": "Compartilhe seu link ou passe este código para quem pedir.",
+        "swipeTitle": "Textos prontos para postar",
+        "swipeHint": "Clique para copiar e cole em um post, story ou DM.",
+        "swipe1": "Tenho usado o Align para minha astrologia — mapa astral, trânsitos e um astrólogo de IA que realmente entra em detalhes. Ganhe 10% de desconto nos 2 primeiros meses com meu link: {{link}}",
+        "swipe2": "Se você curte astrologia, o Align é o app mais bonito e completo que já encontrei — mais de 26 leituras e uma comunidade cósmica de verdade. 10% de desconto com meu link 👇 {{link}}",
+        "swipe3": "Seu mapa astral guarda muito mais do que seu signo solar. O Align explica tudo — casas, trânsitos, sinastria e mais. Experimente (10% de desconto): {{link}}",
+        "codeCustomize": "Personalize seu código →",
+        "codeNoChangesLeft": "Você já usou todas as alterações de código — fale com o suporte para mudar novamente.",
+        "codeCustomizeTitle": "Escolha um código fácil de lembrar",
+        "codeCustomizeHint": "De 3 a 24 caracteres. Você ainda tem {{count}} alteração(ões).",
+        "codeRules": "Apenas letras, números, hifens e sublinhados — deve começar e terminar com uma letra ou um número.",
+        "codeUnchanged": "Esse já é o seu código.",
+        "codeChecking": "Verificando disponibilidade…",
+        "codeAvailable": "{{code}} está disponível.",
+        "codeTaken": "Esse código já está em uso. Escolha outro.",
+        "codeSave": "Salvar código",
+        "codeSaving": "Salvando…",
+        "codeSaveFailed": "Não foi possível salvar esse código. Tente novamente.",
+        "codeOldLinksNote": "Seus links antigos continuam funcionando — quem clicar neles ainda será creditado a você."
       }
     },
     "refLanding": {

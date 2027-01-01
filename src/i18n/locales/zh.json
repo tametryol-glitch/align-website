@@ -1056,7 +1056,9 @@
       },
       "quickPost": "快速发布",
       "viewReadings": "查看解读",
-      "viewCommunities": "浏览社区"
+      "viewCommunities": "浏览社区",
+      "addBirthData": "添加您的出生日期、时间和地点，即可直接从您的星盘读取这些信息。",
+      "addBirthDataLink": "添加出生信息"
     },
     "trending": {
       "title": "热门",
@@ -1735,7 +1737,8 @@
         "灵魂礼物与灵魂记忆访问"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "您已有一个有效订阅，因此我们在向您收取第二笔费用前停止了操作。请先取消当前方案，再选择新方案。"
   },
   "courses": {
     "title": "学习占星",
@@ -2160,7 +2163,8 @@
       "creatorStudio": "创作者工作室",
       "globalIntelligence": "全球洞察",
       "zodisphere": "Zodisphere 星域",
-      "affiliates": "联盟计划"
+      "affiliates": "联盟计划",
+      "create": "创建"
     },
     "feedCard": {
       "like": "喜欢",
@@ -2541,7 +2545,8 @@
         "totalClicks": "总点击数",
         "signups": "注册数",
         "conversions": "转化",
-        "conversionRate": "转化率"
+        "conversionRate": "转化率",
+        "epc": "每次点击"
       },
       "earnings": {
         "totalEarned": "总收入",
@@ -2555,7 +2560,8 @@
         "overview": "概览",
         "conversions": "转化",
         "clicks": "点击",
-        "payouts": "支付"
+        "payouts": "支付",
+        "promote": "推广"
       },
       "recentConversions": "近期转化",
       "noConversionsShare": "暂无转化。分享你的链接开始吧！",
@@ -2593,6 +2599,51 @@
         "signup": "注册",
         "purchase": "购买",
         "renewal": "续订"
+      },
+      "payout": {
+        "title": "提现进度",
+        "toGo": "距离 {{threshold}} 提现门槛还差 {{amount}}",
+        "ready": "您已达到 {{threshold}} 的最低金额——将于 {{date}} 向您付款。",
+        "nextPayout": "下次付款",
+        "estimatedNext": "下次预计付款",
+        "pending": "等待审核",
+        "reversed": "已撤销（退款）",
+        "reversedNote": "当推荐用户的付款被退款或拒付时，佣金将被撤销。"
+      },
+      "referrals": {
+        "title": "您的推荐",
+        "active": "活跃订阅用户",
+        "lifetime": "累计客户",
+        "mrr": "预计月收入",
+        "churned": "已流失",
+        "note": "根据过去 35 天的续订付款估算。"
+      },
+      "trend": {
+        "title": "最近 30 天",
+        "clicks": "点击量",
+        "conversions": "转化量"
+      },
+      "promote": {
+        "codeTitle": "您的推荐码",
+        "codeHint": "分享您的链接，或把此推荐码告诉任何想要的人。",
+        "swipeTitle": "可直接发布的文案",
+        "swipeHint": "点击复制，然后粘贴到帖子、快拍或私信中。",
+        "swipe1": "我一直在用 Align 看星盘——本命盘、行运，还有一位回答真正具体的 AI 占星师。通过我的链接，前 2 个月可享 9 折：{{link}}",
+        "swipe2": "如果你喜欢占星，Align 是我找到的最美、最深入的应用——26 种以上的解读，还有真正的星象社区。通过我的链接享 9 折 👇 {{link}}",
+        "swipe3": "你的出生星盘远不止太阳星座。Align 为你逐一解析——宫位、行运、合盘等等。来试试（9 折）：{{link}}",
+        "codeCustomize": "自定义您的推荐码 →",
+        "codeNoChangesLeft": "您的推荐码修改次数已用完——如需再次修改，请联系客服。",
+        "codeCustomizeTitle": "选一个让人容易记住的推荐码",
+        "codeCustomizeHint": "3–24 个字符。您还可以修改 {{count}} 次。",
+        "codeRules": "只能使用字母、数字、连字符和下划线，并且必须以字母或数字开头和结尾。",
+        "codeUnchanged": "这已经是您的推荐码了。",
+        "codeChecking": "正在检查是否可用…",
+        "codeAvailable": "{{code}} 可以使用。",
+        "codeTaken": "该推荐码已被使用，请换一个。",
+        "codeSave": "保存推荐码",
+        "codeSaving": "正在保存…",
+        "codeSaveFailed": "无法保存该推荐码，请重试。",
+        "codeOldLinksNote": "您的旧链接仍然有效——任何点击它们的人仍会计入您的推荐。"
       }
     },
     "refLanding": {

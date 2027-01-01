@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Publicación Rápida",
       "viewReadings": "Ver Lecturas",
-      "viewCommunities": "Explorar Comunidades"
+      "viewCommunities": "Explorar Comunidades",
+      "addBirthData": "Añade tu fecha, hora y lugar de nacimiento para que esto se obtenga directamente de tu carta.",
+      "addBirthDataLink": "Añadir datos de nacimiento"
     },
     "trending": {
       "title": "Tendencias",
@@ -1732,7 +1734,8 @@
         "Acceso a Regalos del Alma y Memoria del Alma"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Ya tienes una suscripción activa, así que nos detuvimos antes de cobrarte una segunda. Cancela primero tu plan actual y luego elige el nuevo."
   },
   "courses": {
     "title": "Aprende astrologia",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Estudio de creador",
       "globalIntelligence": "Inteligencia Global",
       "zodisphere": "La Zodisfera",
-      "affiliates": "Afiliados"
+      "affiliates": "Afiliados",
+      "create": "Crear"
     },
     "feedCard": {
       "like": "Me gusta",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Clics totales",
         "signups": "Registros",
         "conversions": "Conversiones",
-        "conversionRate": "Tasa de conversión"
+        "conversionRate": "Tasa de conversión",
+        "epc": "Por clic"
       },
       "earnings": {
         "totalEarned": "Total ganado",
@@ -2552,7 +2557,8 @@
         "overview": "Resumen",
         "conversions": "Conversiones",
         "clicks": "Clics",
-        "payouts": "Pagos"
+        "payouts": "Pagos",
+        "promote": "Promociona"
       },
       "recentConversions": "Conversiones recientes",
       "noConversionsShare": "Aún no hay conversiones. ¡Comparte tu enlace para empezar!",
@@ -2590,6 +2596,51 @@
         "signup": "registro",
         "purchase": "compra",
         "renewal": "renovación"
+      },
+      "payout": {
+        "title": "Progreso del pago",
+        "toGo": "Faltan {{amount}} para tu pago de {{threshold}}",
+        "ready": "Ya superaste el mínimo de {{threshold}}: recibirás el pago el {{date}}.",
+        "nextPayout": "Próximo pago",
+        "estimatedNext": "Próximo pago est.",
+        "pending": "Pendiente de aprobación",
+        "reversed": "Revertidas (reembolsos)",
+        "reversedNote": "La comisión se revierte cuando un pago referido se reembolsa o se disputa con un contracargo."
+      },
+      "referrals": {
+        "title": "Tus referidos",
+        "active": "Suscriptores activos",
+        "lifetime": "Clientes históricos",
+        "mrr": "Ingresos mensuales est.",
+        "churned": "Bajas",
+        "note": "Estimado a partir de los pagos recurrentes de los últimos 35 días."
+      },
+      "trend": {
+        "title": "Últimos 30 días",
+        "clicks": "Clics",
+        "conversions": "Conversiones"
+      },
+      "promote": {
+        "codeTitle": "Tu código de referido",
+        "codeHint": "Comparte tu enlace o dale este código a quien te lo pida.",
+        "swipeTitle": "Textos listos para publicar",
+        "swipeHint": "Haz clic para copiar y pégalo en una publicación, historia o mensaje directo.",
+        "swipe1": "Uso Align para mi astrología: carta natal, tránsitos y un astrólogo de IA que de verdad entra en detalles. Consigue un 10% de descuento en tus primeros 2 meses con mi enlace: {{link}}",
+        "swipe2": "Si te gusta la astrología, Align es la app más bonita y completa que he encontrado: más de 26 lecturas y una comunidad cósmica de verdad. 10% de descuento con mi enlace 👇 {{link}}",
+        "swipe3": "Tu carta natal tiene mucho más que tu signo solar. Align lo desglosa todo: casas, tránsitos, sinastría y más. Pruébala (10% de descuento): {{link}}",
+        "codeCustomize": "Personaliza tu código →",
+        "codeNoChangesLeft": "Ya usaste todos tus cambios de código; contacta con soporte para volver a cambiarlo.",
+        "codeCustomizeTitle": "Elige un código fácil de recordar",
+        "codeCustomizeHint": "De 3 a 24 caracteres. Te quedan {{count}} cambio(s).",
+        "codeRules": "Solo letras, números, guiones y guiones bajos; debe empezar y terminar con una letra o un número.",
+        "codeUnchanged": "Ese ya es tu código.",
+        "codeChecking": "Comprobando disponibilidad…",
+        "codeAvailable": "{{code}} está disponible.",
+        "codeTaken": "Ese código ya está en uso. Elige otro.",
+        "codeSave": "Guardar código",
+        "codeSaving": "Guardando…",
+        "codeSaveFailed": "No se pudo guardar ese código. Inténtalo de nuevo.",
+        "codeOldLinksNote": "Tus enlaces antiguos siguen funcionando: quien haga clic en ellos se te seguirá atribuyendo."
       }
     },
     "refLanding": {

@@ -1056,7 +1056,9 @@
       },
       "quickPost": "Publication rapide",
       "viewReadings": "Voir les lectures",
-      "viewCommunities": "Parcourir les communautés"
+      "viewCommunities": "Parcourir les communautés",
+      "addBirthData": "Ajoute ta date, ton heure et ton lieu de naissance pour que ces informations viennent directement de ton thème.",
+      "addBirthDataLink": "Ajouter mes infos de naissance"
     },
     "trending": {
       "title": "Tendances",
@@ -1732,7 +1734,8 @@
         "Accès aux Cadeaux de l'Âme et à la Mémoire de l'Âme"
       ],
       "price": "$4.99"
-    }
+    },
+    "existingSubscription": "Tu as déjà un abonnement actif, nous avons donc arrêté avant de t'en facturer un second. Résilie d'abord ton forfait actuel, puis choisis le nouveau."
   },
   "courses": {
     "title": "Apprendre l'astrologie",
@@ -2157,7 +2160,8 @@
       "creatorStudio": "Studio de création",
       "globalIntelligence": "Intelligence Globale",
       "zodisphere": "La Zodisphère",
-      "affiliates": "Affiliés"
+      "affiliates": "Affiliés",
+      "create": "Créer"
     },
     "feedCard": {
       "like": "J'aime",
@@ -2538,7 +2542,8 @@
         "totalClicks": "Clics totaux",
         "signups": "Inscriptions",
         "conversions": "Conversions",
-        "conversionRate": "Taux de conversion"
+        "conversionRate": "Taux de conversion",
+        "epc": "Par clic"
       },
       "earnings": {
         "totalEarned": "Total gagné",
@@ -2552,7 +2557,8 @@
         "overview": "Aperçu",
         "conversions": "Conversions",
         "clicks": "Clics",
-        "payouts": "Versements"
+        "payouts": "Versements",
+        "promote": "Promouvoir"
       },
       "recentConversions": "Conversions récentes",
       "noConversionsShare": "Aucune conversion pour l'instant. Partagez votre lien pour commencer !",
@@ -2590,6 +2596,51 @@
         "signup": "inscription",
         "purchase": "achat",
         "renewal": "renouvellement"
+      },
+      "payout": {
+        "title": "Progression du paiement",
+        "toGo": "Encore {{amount}} avant ton paiement de {{threshold}}",
+        "ready": "Tu as dépassé le minimum de {{threshold}} : tu seras payé le {{date}}.",
+        "nextPayout": "Prochain paiement",
+        "estimatedNext": "Prochain paiement est.",
+        "pending": "En attente de validation",
+        "reversed": "Annulées (remboursements)",
+        "reversedNote": "La commission est annulée lorsqu'un paiement parrainé est remboursé ou contesté (rétrofacturation)."
+      },
+      "referrals": {
+        "title": "Tes parrainages",
+        "active": "Abonnés actifs",
+        "lifetime": "Clients depuis le début",
+        "mrr": "Revenu mensuel est.",
+        "churned": "Résiliés",
+        "note": "Estimation basée sur les paiements récurrents des 35 derniers jours."
+      },
+      "trend": {
+        "title": "30 derniers jours",
+        "clicks": "Clics",
+        "conversions": "Conversions"
+      },
+      "promote": {
+        "codeTitle": "Ton code de parrainage",
+        "codeHint": "Partage ton lien, ou donne ce code à qui te le demande.",
+        "swipeTitle": "Textes prêts à publier",
+        "swipeHint": "Clique pour copier, puis colle dans un post, une story ou un message privé.",
+        "swipe1": "J'utilise Align pour mon astrologie : thème natal, transits et un astrologue IA qui va vraiment dans le détail. Profite de 10 % de réduction sur tes 2 premiers mois avec mon lien : {{link}}",
+        "swipe2": "Si tu aimes l'astrologie, Align est l'appli la plus belle et la plus complète que j'aie trouvée : plus de 26 lectures et une vraie communauté cosmique. -10 % avec mon lien 👇 {{link}}",
+        "swipe3": "Ton thème natal contient bien plus que ton signe solaire. Align décortique tout : maisons, transits, synastrie et plus encore. Essaie (-10 %) : {{link}}",
+        "codeCustomize": "Personnalise ton code →",
+        "codeNoChangesLeft": "Tu as utilisé toutes tes modifications de code : contacte le support pour le changer à nouveau.",
+        "codeCustomizeTitle": "Choisis un code facile à retenir",
+        "codeCustomizeHint": "De 3 à 24 caractères. Il te reste {{count}} modification(s).",
+        "codeRules": "Lettres, chiffres, traits d'union et tirets bas uniquement ; doit commencer et finir par une lettre ou un chiffre.",
+        "codeUnchanged": "C'est déjà ton code.",
+        "codeChecking": "Vérification de la disponibilité…",
+        "codeAvailable": "{{code}} est disponible.",
+        "codeTaken": "Ce code est déjà pris. Choisis-en un autre.",
+        "codeSave": "Enregistrer le code",
+        "codeSaving": "Enregistrement…",
+        "codeSaveFailed": "Impossible d'enregistrer ce code. Réessaie.",
+        "codeOldLinksNote": "Tes anciens liens fonctionnent toujours : toute personne qui clique dessus reste créditée à ton compte."
       }
     },
     "refLanding": {

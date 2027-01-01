@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import captionMessages from '@/lib/captionMessages.json';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -55,6 +56,27 @@ async function getUserId(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/** An error message in the member's chosen language, else the browser's, else English. */
+async function say(key: keyof typeof captionMessages, uid: string | null, request: NextRequest): Promise<string> {
+  let lang = request.headers.get('accept-language') ?? 'en';
+  if (uid) {
+    try {
+      const cookieStore = cookies();
+      const supabase = createServerClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        { cookies: { get: (name: string) => cookieStore.get(name)?.value, set() {}, remove() {} } },
+      );
+      const { data } = await supabase.from('user_settings').select('language').eq('user_id', uid).maybeSingle();
+      lang = data?.language || lang;
+    } catch {
+      // keep the browser's language
+    }
+  }
+  const texts: Record<string, string> = captionMessages[key];
+  return texts[lang.slice(0, 2).toLowerCase()] ?? texts.en;
 }
 
 /** Returns false if the user is over their daily limit (and counts this call). */
@@ -130,11 +152,11 @@ export async function POST(request: NextRequest) {
   // The paid fallback is for signed-in members only, with a per-user daily cap.
   const uid = await getUserId();
   if (!uid) {
-    return NextResponse.json({ error: 'Sign in to use auto-captions.' }, { status: 401 });
+    return NextResponse.json({ error: await say('signIn', null, request) }, { status: 401 });
   }
   if (!withinDailyLimit(uid)) {
     return NextResponse.json(
-      { error: `Daily caption limit reached (${DAILY_LIMIT}/day). Try again tomorrow.` },
+      { error: await say('dailyLimit', uid, request) },
       { status: 429 },
     );
   }

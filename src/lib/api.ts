@@ -1,5 +1,6 @@
 import { createClient as createSupabaseClient, SupabaseClient } from '@supabase/supabase-js';
 import type { CityData } from '../data/worldCities';
+import i18n from '../i18n';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://align-api-v2-production.up.railway.app/api/v1';
 
@@ -13,6 +14,11 @@ function getLearnSupabase(): SupabaseClient | null {
     _learnSupabase = createSupabaseClient(url, key, { auth: { persistSession: false } });
   }
   return _learnSupabase;
+}
+
+/** Out of AI readings, said in the member's language. `status` lets callers tell it apart. */
+function readingLimitError() {
+  return Object.assign(new Error(i18n.t('aiAstrologer.noCredits', "You've used all your AI readings for this month.")), { status: 429 });
 }
 
 class AlignAPI {
@@ -111,6 +117,7 @@ class AlignAPI {
       const errorText = await res.text().catch(() => '');
       let detail = errorText.substring(0, 200);
       try { detail = JSON.parse(errorText)?.detail || detail; } catch { /* plain text */ }
+      if (res.status === 429) throw readingLimitError();
       throw new Error(`${res.status}: ${detail}`);
     }
     const reader = res.body?.getReader();
@@ -364,6 +371,7 @@ class AlignAPI {
 
     if (!res.ok) {
       const errorText = await res.text().catch(() => '');
+      if (res.status === 429) throw readingLimitError();
       throw new Error(`AI stream error: ${res.status} ${errorText.substring(0, 200)}`);
     }
 
