@@ -3476,5 +3476,10 @@
     "failTitle": "Kurtarılamadı",
     "failBody": "Lütfen birazdan tekrar dene.",
     "link": "{{count}} günlük seriyi kurtar"
+  },
+  "aiAstrologer": {
+    "noCredits": "Bu ay için tüm AI okumalarınızı kullandınız.",
+    "upgradeForMore": "Daha fazla okuma için planınızı yükseltin.",
+    "readingsRemaining": "{{count}} okuma kaldı"
   }
 }

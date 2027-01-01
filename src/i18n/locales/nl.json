@@ -3476,5 +3476,10 @@
     "failTitle": "Herstellen mislukt",
     "failBody": "Probeer het zo meteen opnieuw.",
     "link": "Reeks van {{count}} dagen herstellen"
+  },
+  "aiAstrologer": {
+    "noCredits": "Je hebt al je AI-lezingen voor deze maand gebruikt.",
+    "upgradeForMore": "Upgrade je plan voor meer lezingen.",
+    "readingsRemaining": "{{count}} lezingen over"
   }
 }

@@ -3476,5 +3476,10 @@
     "failTitle": "Kunne ikke gjenopprette",
     "failBody": "Prøv igjen om et øyeblikk.",
     "link": "Gjenopprett {{count}}-dagers rekke"
+  },
+  "aiAstrologer": {
+    "noCredits": "Du har brukt opp alle AI-tolkningene dine denne måneden.",
+    "upgradeForMore": "Oppgrader planen din for flere tolkninger.",
+    "readingsRemaining": "{{count}} tolkninger gjenstår"
   }
 }

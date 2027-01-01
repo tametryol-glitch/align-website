@@ -3476,5 +3476,10 @@
     "failTitle": "No se pudo recuperar",
     "failBody": "Inténtalo de nuevo en un momento.",
     "link": "Recuperar racha de {{count}} días"
+  },
+  "aiAstrologer": {
+    "noCredits": "Has usado todas tus lecturas de IA este mes.",
+    "upgradeForMore": "Mejora tu plan para más lecturas.",
+    "readingsRemaining": "{{count}} lecturas restantes"
   }
 }

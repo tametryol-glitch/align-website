@@ -3479,5 +3479,10 @@
     "failTitle": "无法恢复",
     "failBody": "请稍后再试。",
     "link": "恢复 {{count}} 天连续记录"
+  },
+  "aiAstrologer": {
+    "noCredits": "你本月的 AI 解读次数已用完。",
+    "upgradeForMore": "升级套餐获取更多解读。",
+    "readingsRemaining": "剩余 {{count}} 次解读"
   }
 }

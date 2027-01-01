@@ -3476,5 +3476,10 @@
     "failTitle": "Kunne ikke gendanne",
     "failBody": "Prøv igen om et øjeblik.",
     "link": "Gendan {{count}}-dages stribe"
+  },
+  "aiAstrologer": {
+    "noCredits": "Du har brugt alle dine AI-tolkninger denne måned.",
+    "upgradeForMore": "Opgrader din plan for flere tolkninger.",
+    "readingsRemaining": "{{count}} tolkninger tilbage"
   }
 }

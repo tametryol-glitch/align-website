@@ -3476,5 +3476,10 @@
     "failTitle": "복구하지 못했어요",
     "failBody": "잠시 후 다시 시도해 주세요.",
     "link": "{{count}}일 연속 기록 복구"
+  },
+  "aiAstrologer": {
+    "noCredits": "이번 달 AI 리딩을 모두 사용했습니다.",
+    "upgradeForMore": "플랜을 업그레이드하여 더 많은 리딩을 받으세요.",
+    "readingsRemaining": "남은 리딩 {{count}}회"
   }
 }

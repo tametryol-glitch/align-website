@@ -3476,5 +3476,10 @@
     "failTitle": "Não foi possível recuperar",
     "failBody": "Tente novamente em instantes.",
     "link": "Recuperar sequência de {{count}} dias"
+  },
+  "aiAstrologer": {
+    "noCredits": "Você usou todas as suas leituras IA deste mês.",
+    "upgradeForMore": "Atualize seu plano para mais leituras.",
+    "readingsRemaining": "{{count}} leituras restantes"
   }
 }

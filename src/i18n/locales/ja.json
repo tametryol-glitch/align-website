@@ -3476,5 +3476,10 @@
     "failTitle": "復活できませんでした",
     "failBody": "しばらくしてからもう一度お試しください。",
     "link": "{{count}}日間の連続記録を復活"
+  },
+  "aiAstrologer": {
+    "noCredits": "今月のAIリーディングをすべて使い切りました。",
+    "upgradeForMore": "プランをアップグレードしてリーディングを増やしましょう。",
+    "readingsRemaining": "残り {{count}} 回のリーディング"
   }
 }

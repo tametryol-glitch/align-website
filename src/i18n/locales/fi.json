@@ -3476,5 +3476,10 @@
     "failTitle": "Palautus epäonnistui",
     "failBody": "Yritä hetken kuluttua uudelleen.",
     "link": "Palauta {{count}} päivän putki"
+  },
+  "aiAstrologer": {
+    "noCredits": "Olet käyttänyt kaikki tekoälylukemasi tässä kuussa.",
+    "upgradeForMore": "Päivitä pakettisi saadaksesi lisää lukemia.",
+    "readingsRemaining": "{{count}} lukemaa jäljellä"
   }
 }

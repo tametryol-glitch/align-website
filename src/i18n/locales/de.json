@@ -3476,5 +3476,10 @@
     "failTitle": "Wiederherstellung fehlgeschlagen",
     "failBody": "Bitte versuche es gleich noch einmal.",
     "link": "{{count}}-Tage-Serie wiederherstellen"
+  },
+  "aiAstrologer": {
+    "noCredits": "Du hast alle deine KI-Deutungen für diesen Monat aufgebraucht.",
+    "upgradeForMore": "Upgrade deinen Plan für mehr Deutungen.",
+    "readingsRemaining": "{{count}} Deutungen übrig"
   }
 }

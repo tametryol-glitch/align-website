@@ -3476,5 +3476,10 @@
     "failTitle": "Kunde inte återställa",
     "failBody": "Försök igen om en stund.",
     "link": "Återställ {{count}}-dagars svit"
+  },
+  "aiAstrologer": {
+    "noCredits": "Du har använt alla dina AI-tolkningar för denna månad.",
+    "upgradeForMore": "Uppgradera din plan för fler tolkningar.",
+    "readingsRemaining": "{{count}} tolkningar kvar"
   }
 }

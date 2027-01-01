@@ -3476,5 +3476,10 @@
     "failTitle": "Nie udało się odzyskać",
     "failBody": "Spróbuj ponownie za chwilę.",
     "link": "Odzyskaj serię {{count}} dni"
+  },
+  "aiAstrologer": {
+    "noCredits": "Wykorzystałeś wszystkie odczyty AI w tym miesiącu.",
+    "upgradeForMore": "Zaktualizuj swój plan, aby uzyskać więcej odczytów.",
+    "readingsRemaining": "Pozostało {{count}} odczytów"
   }
 }
